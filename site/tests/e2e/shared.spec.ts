@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 test('nav, booking fallback and talk footer render on home', async ({ page }) => {
   await page.goto('/');
   const nav = page.locator('nav');

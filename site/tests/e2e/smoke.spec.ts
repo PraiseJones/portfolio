@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 test('home responds and uses tokens', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveTitle(/Your Name/);

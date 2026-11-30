@@ -22,8 +22,9 @@ const { project: p, index } = Astro.props;
   .prow-link{position:absolute;inset:0;z-index:2}
   .prow-link:focus-visible{outline-offset:-3px}
   .pm{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:3px}
-  .art{position:absolute;inset:0;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-  .prow:hover .art{transform:scale(1.04)}
+  .art{position:absolute;inset:-8% 0}
+  .art :global(.media){transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .prow:hover .art :global(.media){transform:scale(1.04)}
   .num{font-size:13px;font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
   h3{font-size:clamp(40px,6vw,96px);margin:10px 0 14px;overflow-wrap:anywhere}
   .tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}

@@ -8,7 +8,7 @@ export interface Props { title: string; description?: string; ogImage?: string }
 const { title, description = 'Multidisciplinary creative: brand, motion, film, editing and AI video.', ogImage } = Astro.props;
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" transition:animate="none">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -25,6 +25,7 @@ const { title, description = 'Multidisciplinary creative: brand, motion, film, e
     <Talk />
     <div id="wipe" class="d" aria-hidden="true" transition:persist></div>
     <div id="cur" aria-hidden="true" transition:persist>View</div>
+    <script>import '../motion/index';</script>
   </body>
 </html>
 <style is:global>

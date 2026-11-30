@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures';
 import { projects } from '../../src/lib/sample';
 
 const count = (d: string) => projects.filter(p => p.disciplines.includes(d as never)).length;
