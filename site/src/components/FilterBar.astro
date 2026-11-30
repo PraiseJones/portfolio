@@ -1,0 +1,19 @@
+---
+import { DISCIPLINES } from '../lib/types';
+export interface Props { total: number }
+const { total } = Astro.props;
+---
+<div class="fbar g">
+  <div class="chips" id="chips" role="group" aria-label="Filter by discipline">
+    {['All', ...DISCIPLINES].map(d => <button type="button" data-d={d} aria-pressed={d === 'All' ? 'true' : 'false'}>{d}</button>)}
+  </div>
+  <span class="count" id="cnt" aria-live="polite">Showing {total} of {total}</span>
+</div>
+<style>
+  .fbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 68px);z-index:20;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:12px 16px;flex-wrap:wrap;padding-block:12px;margin-top:clamp(60px,10vh,110px);border-bottom:1px solid var(--line)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  button{font:500 13px var(--text);padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:none;cursor:pointer;min-height:40px}
+  button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .count{font-size:13px;font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums}
+  @media (max-width:560px){.fbar{position:static}}
+</style>

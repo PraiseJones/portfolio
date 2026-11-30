@@ -1,0 +1,22 @@
+---
+import Media from './Media.astro';
+import type { Project } from '../lib/types';
+export interface Props { project: Project; tall?: boolean }
+const { project: p, tall = false } = Astro.props;
+---
+<a class:list={['tile', { t: tall }]} href={`/work/${p.slug}`} data-title={p.title}>
+  <span class="art"><Media media={p.cover} poster={p.poster} sizes="(max-width:480px) 100vw, (max-width:760px) 50vw, 33vw" preview /></span>
+  <span class="lab">{p.title}</span>
+  <span class="cat">{p.disciplines[0]}{p.year ? ` · ${p.year}` : ''}</span>
+</a>
+<style>
+  .tile{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:3px;background:#222;display:block}
+  .tile.t{grid-row:span 2;aspect-ratio:auto}
+  .art{position:absolute;inset:-8% 0}
+  .art :global(.media){transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .tile:hover .art :global(.media){transform:scale(1.05)}
+  .lab{position:absolute;left:14px;bottom:12px;right:90px;color:#fff;font:600 13px var(--text);letter-spacing:.01em;text-transform:uppercase;z-index:2;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+  .cat{position:absolute;right:14px;bottom:12px;color:#fff;font:500 12px var(--text);opacity:0;transform:translateY(6px);transition:.3s;z-index:2}
+  .tile:hover .cat,.tile:focus-visible .cat{opacity:.85;transform:none}
+  @media (max-width:480px){.tile.t{grid-row:auto;aspect-ratio:4/3}.cat{opacity:.85;transform:none}}
+</style>

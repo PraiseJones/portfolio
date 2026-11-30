@@ -1,0 +1,40 @@
+---
+import Media from './Media.astro';
+import type { Media as M, Settings } from '../lib/types';
+import { formatTimecode, videoUrls } from '../lib/util';
+export interface Props { settings: Settings; fallback?: M }
+const { settings: s, fallback } = Astro.props;
+const reel = s.showreel;
+const preview = s.showreelPreview ?? reel;
+const duration = reel?.duration ?? 90;
+---
+<section class="reelB">
+  <div class="board" id="board" role={reel ? 'button' : undefined} tabindex={reel ? 0 : undefined}
+       aria-label={reel ? 'Play showreel' : undefined} data-hls={reel ? videoUrls(reel).hls : undefined} data-poster={reel ? videoUrls(reel).poster : undefined}>
+    <div class="art" id="bart">
+      {preview ? <Media media={preview} sizes="100vw" preview eager /> : fallback && <Media media={fallback} sizes="100vw" eager />}
+    </div>
+    <div class="shade"></div>
+    <span class="rt">Showreel {new Date().getFullYear()}</span>
+    {reel
+      ? <span class="playB" id="playB" aria-hidden="true">Play reel</span>
+      : <a class="playB" id="playB" href="#plist">See the work</a>}
+    <div class="rinfo"><span>Brand · Motion · Film · AI</span><span id="rtc">00:00 / {formatTimecode(duration)}</span></div>
+    <div class="rbar" id="rbar"></div>
+  </div>
+</section>
+<style>
+  .reelB{padding-inline:6px}
+  .board{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;border-radius:4px;background:#111;color:#fff}
+  .board[role=button]{cursor:pointer}
+  .art{position:absolute;inset:0}
+  .art :global(video[data-playing]){object-fit:contain;background:#000}
+  .shade{position:absolute;inset:0;background:linear-gradient(transparent 60%,rgba(0,0,0,.55));pointer-events:none}
+  .playB{--s:clamp(88px,11vw,150px);position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:50%;background:#fff;color:#111;font:600 14px var(--text);display:flex;align-items:center;justify-content:center;text-align:center;z-index:3}
+  .board[role=button] .playB{pointer-events:none}
+  .rt{position:absolute;left:18px;top:16px;font:600 13px var(--text);text-transform:uppercase;z-index:2}
+  .rinfo{position:absolute;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;gap:12px;font:500 13px var(--text);z-index:2;font-variant-numeric:tabular-nums}
+  .rbar{position:absolute;left:0;bottom:0;height:3px;width:0;background:#fff;z-index:2}
+  .board.playing .shade,.board.playing .rt,.board.playing .rinfo{opacity:0;transition:opacity .4s}
+  @media (max-width:560px){.rinfo span:first-child{display:none}}
+</style>

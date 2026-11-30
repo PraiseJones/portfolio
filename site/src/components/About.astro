@@ -1,0 +1,20 @@
+---
+import Media from './Media.astro';
+import type { Settings } from '../lib/types';
+export interface Props { settings: Settings }
+const { settings: s } = Astro.props;
+const words = s.about.split(/\s+/);
+---
+<section class="about g" id="about">
+  <div>
+    <p class="kick">About me</p>
+    <p class="reveal" id="rv">{words.map((w, i) => <><span class="w">{w}</span>{i < words.length - 1 ? ' ' : ''}</>)}</p>
+  </div>
+  <div class="ap" id="ap"><Media media={s.portrait} sizes="(max-width:760px) 100vw, 45vw" /></div>
+</section>
+<style>
+  .about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(100px,18vh,200px)}
+  .reveal{font-family:var(--display);font-weight:500;font-size:clamp(26px,3.3vw,50px);line-height:1.12;letter-spacing:-.03em}
+  .ap{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden}
+  @media (max-width:760px){.about{grid-template-columns:1fr}.ap{max-height:70svh}}
+</style>

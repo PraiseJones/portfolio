@@ -1,0 +1,27 @@
+---
+import { getSettings } from '../lib/content';
+const s = await getSettings();
+const book = s.bookingUrl ?? `mailto:${s.email}`;
+const chars = [..."LET'S TALK"];
+---
+<section class="talk g" id="talk">
+  <h2 class="d" id="lt" aria-label="Let's talk">{chars.map(c => <span class="c" aria-hidden="true">{c === ' ' ? ' ' : c}</span>)}</h2>
+  <div class="row">
+    <a class="mail" href={`mailto:${s.email}`}>{s.email}</a>
+    <a class="pill" href={book}>Book a call</a>
+  </div>
+  <footer>
+    <span>© {new Date().getFullYear()} {s.name}</span>
+    <span class="soc">{s.socials.map(x => <a href={x.url} rel="me noopener">{x.label}</a>)}</span>
+  </footer>
+</section>
+<style>
+  .talk{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:80px 28px}
+  h2{font-size:clamp(56px,15.5vw,240px);white-space:nowrap}
+  .c{display:inline-block}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:44px;font-weight:500}
+  .mail{font-size:clamp(20px,2.4vw,32px);border-bottom:1.5px solid currentColor;overflow-wrap:anywhere}
+  footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;font-weight:500;color:var(--mute);padding-top:80px;margin-top:auto}
+  .soc{display:flex;gap:14px;flex-wrap:wrap}
+  .soc a:hover{color:var(--ink)}
+</style>

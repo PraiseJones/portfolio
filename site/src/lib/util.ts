@@ -1,0 +1,64 @@
+import type { Discipline, Project } from './types';
+
+export function filterProjects(p: Project[], d: Discipline | 'All'): Project[] {
+  return d === 'All' ? p : p.filter(x => x.disciplines.includes(d));
+}
+
+export function adjacent(p: Project[], slug: string): { prev: Project; next: Project } {
+  const i = Math.max(0, p.findIndex(x => x.slug === slug));
+  return { prev: p[(i - 1 + p.length) % p.length], next: p[(i + 1) % p.length] };
+}
+
+export function packHomeGrid(p: Project[]): { items: Project[]; tall: Set<string>; allSpan: 1 | 2 | 3 } {
+  const items = p.filter(x => x.featured).sort((a, b) => a.order - b.order).slice(0, 8);
+  const tall = new Set<string>(items.length >= 6 ? [items[0].slug, items[5].slug] : []);
+  const cells = items.length + tall.size; // a tall tile occupies two cells
+  const allSpan = (3 - (cells % 3)) as 1 | 2 | 3; // fill the last row of the 3-column grid
+  return { items, tall, allSpan };
+}
+
+export function formatTimecode(sec: number): string {
+  const s = Math.max(0, Math.floor(sec));
+  return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+}
+
+export function muxUrls(id: string): { hls: string; poster: string; preview: string } {
+  return {
+    hls: `https://stream.mux.com/${id}.m3u8`,
+    poster: `https://image.mux.com/${id}/thumbnail.webp?width=1600`,
+    preview: `https://stream.mux.com/${id}/low.mp4`,
+  };
+}
+
+import type { VideoMedia } from './types';
+/** Stream, preview and poster URLs for a video: a direct file when `src` is set, otherwise Mux. */
+export function videoUrls(v: VideoMedia): { hls: string; poster: string; preview: string } {
+  if (v.src) return { hls: v.src, preview: v.src, poster: v.posterSrc ?? '' };
+  return muxUrls(v.playbackId);
+}
+
+export function coverKind(p: Project): 'video' | 'image' {
+  return p.cover.kind;
+}
+
+export function factRows(p: Project): [string, string][] {
+  const rows: [string, string | undefined][] = [
+    ['Client', p.client],
+    ['Discipline', p.disciplines.join(', ')],
+    ['Role', p.role.join(', ')],
+    ['Tools', p.tools.join(', ')],
+    ['Year', p.year?.toString()],
+  ];
+  return rows.filter((r): r is [string, string] => !!r[1]);
+}
+
+import type { ImageMedia } from './types';
+/** Responsive srcset: local sample images have pre-built -480/-960 variants; remote (Sanity CDN) images get ?w= params. */
+export function srcset(m: ImageMedia): string {
+  if (m.src.startsWith('/')) {
+    const base = m.src.replace(/\.webp$/, '');
+    return `${base}-480.webp 480w, ${base}-960.webp 960w, ${m.src} ${m.width}w`;
+  }
+  const sep = m.src.includes('?') ? '&' : '?';
+  return [480, 960, 1600].map(w => `${m.src}${sep}w=${w}&auto=format ${w}w`).join(', ');
+}
