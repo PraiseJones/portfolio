@@ -37,6 +37,13 @@ describe('packHomeGrid', () => {
   });
   it('no tall tiles below 6 items', () => expect(packHomeGrid(feat(3)).tall.size).toBe(0));
   it('handles zero projects', () => expect(packHomeGrid([]).items).toHaveLength(0));
+  it('View all tile spans the columns left in the last row (3-col grid, no holes)', () => {
+    expect(packHomeGrid(feat(10)).allSpan).toBe(2); // 8 + 2 tall = 10 cells -> 2 left
+    expect(packHomeGrid(feat(3)).allSpan).toBe(3);  // full row
+    expect(packHomeGrid(feat(4)).allSpan).toBe(2);
+    expect(packHomeGrid(feat(5)).allSpan).toBe(1);
+    expect(packHomeGrid([]).allSpan).toBe(3);
+  });
 });
 
 describe('formatTimecode', () => {

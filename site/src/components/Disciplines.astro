@@ -1,0 +1,23 @@
+---
+const rows = [
+  ['Brand design', 'identity · systems'],
+  ['Visual design', 'campaigns · print'],
+  ['Motion design', '2D · 3D · type'],
+  ['Videography', 'direct · shoot'],
+  ['Video editing', 'cut · grade · sound'],
+  ['AI video', 'concept to final'],
+];
+---
+<section class="disc g">
+  <div><p class="kick">What I do</p><p class="lead"><b>One creative, many mediums.</b> Most projects move through several of these before they're done.</p></div>
+  <ul class="list d">{rows.map(([a, b]) => <li class="rl">{a}<small>{b}</small></li>)}</ul>
+</section>
+<style>
+  .disc{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);padding-block:clamp(60px,10vh,120px) clamp(60px,12vh,140px)}
+  .lead{font-weight:500;font-size:clamp(17px,1.5vw,22px);max-width:26ch;color:var(--mute)}
+  .lead b{color:var(--ink);font-weight:500}
+  .list{list-style:none;padding:0;font-size:clamp(34px,5.5vw,84px);line-height:1.05}
+  .rl{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+  small{font:500 13px var(--text);letter-spacing:0;color:var(--mute);white-space:nowrap}
+  @media (max-width:760px){.disc{grid-template-columns:1fr}}
+</style>

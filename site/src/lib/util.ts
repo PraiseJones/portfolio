@@ -9,10 +9,12 @@ export function adjacent(p: Project[], slug: string): { prev: Project; next: Pro
   return { prev: p[(i - 1 + p.length) % p.length], next: p[(i + 1) % p.length] };
 }
 
-export function packHomeGrid(p: Project[]): { items: Project[]; tall: Set<string> } {
+export function packHomeGrid(p: Project[]): { items: Project[]; tall: Set<string>; allSpan: 1 | 2 | 3 } {
   const items = p.filter(x => x.featured).sort((a, b) => a.order - b.order).slice(0, 8);
   const tall = new Set<string>(items.length >= 6 ? [items[0].slug, items[5].slug] : []);
-  return { items, tall };
+  const cells = items.length + tall.size; // a tall tile occupies two cells
+  const allSpan = (3 - (cells % 3)) as 1 | 2 | 3; // fill the last row of the 3-column grid
+  return { items, tall, allSpan };
 }
 
 export function formatTimecode(sec: number): string {
