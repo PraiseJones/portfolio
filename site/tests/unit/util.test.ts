@@ -1,0 +1,79 @@
+import { describe, it, expect } from 'vitest';
+import { projects as sample } from '../../src/lib/sample';
+import { filterProjects, adjacent, packHomeGrid, formatTimecode, muxUrls, coverKind, factRows } from '../../src/lib/util';
+import type { Project } from '../../src/lib/types';
+
+const feat = (n: number): Project[] => sample.slice(0, n).map((p, i) => ({ ...p, featured: true, order: i }));
+
+describe('filterProjects', () => {
+  it('keeps only projects with the discipline, in order', () => {
+    const r = filterProjects(sample, 'Motion');
+    expect(r.length).toBeGreaterThan(0);
+    expect(r.every(p => p.disciplines.includes('Motion'))).toBe(true);
+    expect(r.map(p => p.slug)).toEqual(sample.filter(p => p.disciplines.includes('Motion')).map(p => p.slug));
+  });
+  it('All returns everything', () => expect(filterProjects(sample, 'All')).toHaveLength(10));
+});
+
+describe('adjacent', () => {
+  it('wraps around at the ends', () => {
+    const { prev, next } = adjacent(sample, sample[0].slug);
+    expect(prev.slug).toBe(sample[sample.length - 1].slug);
+    expect(next.slug).toBe(sample[1].slug);
+  });
+});
+
+describe('packHomeGrid', () => {
+  it('takes 8 featured and marks index 0 and 5 tall', () => {
+    const g = packHomeGrid(feat(10));
+    expect(g.items).toHaveLength(8);
+    expect([...g.tall]).toEqual([g.items[0].slug, g.items[5].slug]);
+  });
+  it('ignores non-featured projects and sorts by order', () => {
+    const ps = feat(4).map((p, i) => ({ ...p, order: 10 - i }));
+    ps[1] = { ...ps[1], featured: false };
+    const g = packHomeGrid(ps);
+    expect(g.items.map(p => p.slug)).toEqual([ps[3].slug, ps[2].slug, ps[0].slug]);
+  });
+  it('no tall tiles below 6 items', () => expect(packHomeGrid(feat(3)).tall.size).toBe(0));
+  it('handles zero projects', () => expect(packHomeGrid([]).items).toHaveLength(0));
+});
+
+describe('formatTimecode', () => {
+  it('formats MM:SS', () => {
+    expect(formatTimecode(90)).toBe('01:30');
+    expect(formatTimecode(0)).toBe('00:00');
+    expect(formatTimecode(59.9)).toBe('00:59');
+  });
+});
+
+describe('muxUrls', () => {
+  it('builds stream, poster and preview URLs', () => {
+    const u = muxUrls('abc');
+    expect(u.hls).toBe('https://stream.mux.com/abc.m3u8');
+    expect(u.poster).toBe('https://image.mux.com/abc/thumbnail.webp?width=1600');
+    expect(u.preview).toBe('https://stream.mux.com/abc/low.mp4');
+  });
+});
+
+describe('coverKind', () => {
+  it('reports image covers', () => {
+    const img = sample.find(p => p.cover.kind === 'image')!;
+    expect(coverKind(img)).toBe('image');
+  });
+  it('reports video covers', () => {
+    const p = { ...sample[0], cover: { kind: 'video' as const, playbackId: 'x', alt: '', aspect: '16:9' } };
+    expect(coverKind(p)).toBe('video');
+  });
+});
+
+describe('factRows', () => {
+  it('omits empty facts and keeps order', () => {
+    const p = { ...sample[0], client: undefined, tools: [], year: undefined };
+    expect(factRows(p).map(r => r[0])).toEqual(['Discipline', 'Role']);
+  });
+  it('full project lists all five', () => {
+    const p = { ...sample[0], client: 'A', tools: ['B'], year: 2026, role: ['C'] };
+    expect(factRows(p)).toEqual([['Client', 'A'], ['Discipline', p.disciplines.join(', ')], ['Role', 'C'], ['Tools', 'B'], ['Year', '2026']]);
+  });
+});

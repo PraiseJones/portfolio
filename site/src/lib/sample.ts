@@ -1,0 +1,51 @@
+import type { Discipline, ImageMedia, Project, Settings } from './types';
+
+// Sample content used until Sanity is connected. Images live in /public/sample.
+const img = (name: string, alt: string): ImageMedia => ({ kind: 'image', src: `/sample/${name}.webp`, alt, width: 1600, height: 1000 });
+
+type Seed = { slug: string; title: string; d: Discipline[]; client?: string; role: string[]; tools: string[]; year?: number; summary: string; story: string };
+const seeds: Seed[] = [
+  { slug: 'northbound', title: 'Northbound', d: ['Brand', 'Motion'], client: 'Northbound Coffee', role: ['Identity', 'Packaging', 'Launch film'], tools: ['Illustrator', 'After Effects'], year: 2026, summary: 'A coffee brand built around the first hour of the day.', story: 'Warm type, a sunrise mark, and a 20-second launch film cut to the sound of a kettle.' },
+  { slug: 'pulse', title: 'Pulse', d: ['Motion'], client: 'Pulse Fitness', role: ['Motion system'], tools: ['After Effects', 'Cinema 4D'], year: 2026, summary: 'A kinetic type system that beats in time with workout music.', story: 'Used across app, social and gym screens, every word lands on the beat.' },
+  { slug: 'salt-and-signal', title: 'Salt & Signal', d: ['Video'], client: 'Independent', role: ['Director', 'DP', 'Editor'], tools: ['FX3', 'Premiere', 'Resolve'], year: 2025, summary: 'A short documentary about a fisherman who sends weather reports by radio.', story: 'Shot over five dawns on the coast, edited around the crackle of the radio.' },
+  { slug: 'dreamstate', title: 'Dreamstate', d: ['AI', 'Video'], role: ['Concept', 'Generation', 'Edit'], tools: [], year: 2026, summary: 'Rooms that could only exist in a dream, edited into one walk-through.', story: 'Each room was generated, then stitched into a single continuous camera move.' },
+  { slug: 'loud-weekend', title: 'Loud Weekend', d: ['Stills', 'Visual'], client: 'Loud Festival', role: ['Posters', 'Flyers'], tools: ['Photoshop', 'InDesign'], year: 2025, summary: 'Twelve posters for a three-day festival.', story: 'One system, a new colour for every stage.' },
+  { slug: 'field-notes', title: 'Field Notes', d: ['Brand'], client: 'Field Studio', role: ['Identity', 'Guidelines'], tools: ['Figma', 'Illustrator'], year: 2025, summary: 'An architecture studio identity drawn from survey marks.', story: 'Site plans and survey marks became a flexible mark and grid.' },
+  { slug: 'afterglow', title: 'Afterglow', d: ['Motion'], client: 'Afterglow Records', role: ['Lyric video'], tools: ['After Effects'], year: 2026, summary: 'A lyric video where every word fades like light.', story: 'Words glow and fade like light on the back of your eyes.' },
+  { slug: 'second-skin', title: 'Second Skin: A Fabric That Became A Place', d: ['AI', 'Motion'], client: 'Fashion lab', role: ['AI campaign film'], tools: ['Midjourney', 'Runway', 'Premiere'], year: 2025, summary: 'A 30-second fashion film where fabric becomes landscape.', story: 'Folds of fabric dissolve into dunes, valleys and weather.' },
+  { slug: 'commute', title: 'Commute', d: ['Video'], client: 'City Transit', role: ['Edit', 'Colour'], tools: ['Premiere', 'Resolve'], year: 2026, summary: 'A campaign edit cut from 40 hours of real commutes.', story: 'Forty hours of footage became sixty seconds of rhythm.' },
+  { slug: 'halftone', title: 'Halftone', d: ['Stills', 'Visual'], client: 'Halftone Mag', role: ['Editorial design'], tools: ['InDesign', 'Photoshop'], year: 2024, summary: 'Covers and spreads for a print magazine about sound.', story: 'Halftone dots stand in for sound waves across every issue.' },
+];
+
+export const projects: Project[] = seeds.map((s, i) => ({
+  slug: s.slug,
+  title: s.title,
+  disciplines: s.d,
+  client: s.client,
+  role: s.role,
+  tools: s.tools,
+  year: s.year,
+  summary: s.summary,
+  story: `<p>${s.story}</p>`,
+  cover: img(s.slug, `${s.title} cover`),
+  gallery: [1, 2, 3].map(n => img(`${s.slug}-${n}`, `${s.title} still ${n}`)),
+  featured: i < 8,
+  order: i,
+}));
+
+export const settings: Settings = {
+  name: 'Your Name',
+  intro: "Hi, I'm Your Name, a creative who brings ideas to life through design, motion, film and AI.",
+  disciplinesLine: 'Brand Design, Visual Design, Motion Design, Videography, Video Editing, AI Video',
+  location: 'Lagos ── Remote',
+  availability: 'Available for projects ── 2026',
+  email: 'hello@example.com',
+  socials: [
+    { label: 'Instagram', url: 'https://instagram.com/' },
+    { label: 'Behance', url: 'https://behance.net/' },
+    { label: 'Vimeo', url: 'https://vimeo.com/' },
+    { label: 'LinkedIn', url: 'https://linkedin.com/' },
+  ],
+  portrait: { kind: 'image', src: '/sample/portrait.webp', alt: 'Portrait of Your Name', width: 1200, height: 1500 },
+  about: "A creative first. I move between identity, image, motion and film, picking whatever tool tells the story best, including ones that didn't exist last year. Off screen you'll find me collecting textures, testing new AI models, and filming things nobody asked me to.",
+};
