@@ -6,6 +6,7 @@ import * as reveal from './reveal';
 import * as tiles from './tiles';
 import * as board from './board';
 import * as cursor from './cursor';
+import * as playback from './playback';
 import { register as registerWipe } from './wipe';
 
 declare global { interface Window { __motion?: { triggers(): number; loads: number } } }
@@ -15,7 +16,7 @@ let ctx: gsap.Context | undefined;
 window.__motion = { triggers: () => ScrollTrigger.getAll().length, loads: 0 };
 
 function start() {
-  teardowns.push(initFilter());
+  teardowns.push(initFilter(), playback.init());
   if (!reducedMotion()) {
     ctx = gsap.context(() => {
       for (const m of [lenis, marquee, reveal, tiles, board, cursor]) teardowns.push(m.init());

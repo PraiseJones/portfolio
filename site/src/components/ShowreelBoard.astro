@@ -1,7 +1,7 @@
 ---
 import Media from './Media.astro';
 import type { Media as M, Settings } from '../lib/types';
-import { formatTimecode, muxUrls } from '../lib/util';
+import { formatTimecode, videoUrls } from '../lib/util';
 export interface Props { settings: Settings; fallback?: M }
 const { settings: s, fallback } = Astro.props;
 const reel = s.showreel;
@@ -10,7 +10,7 @@ const duration = reel?.duration ?? 90;
 ---
 <section class="reelB">
   <div class="board" id="board" role={reel ? 'button' : undefined} tabindex={reel ? 0 : undefined}
-       aria-label={reel ? 'Play showreel' : undefined} data-hls={reel ? muxUrls(reel.playbackId).hls : undefined}>
+       aria-label={reel ? 'Play showreel' : undefined} data-hls={reel ? videoUrls(reel).hls : undefined} data-poster={reel ? videoUrls(reel).poster : undefined}>
     <div class="art" id="bart">
       {preview ? <Media media={preview} sizes="100vw" preview eager /> : fallback && <Media media={fallback} sizes="100vw" eager />}
     </div>

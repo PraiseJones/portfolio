@@ -26,12 +26,12 @@ export function init(): Teardown {
     for (const e of entries) {
       const v = e.target as HTMLVideoElement;
       if (e.isIntersecting && !v.src) v.src = v.dataset.src!;
-      if (!hover) e.intersectionRatio >= 0.5 ? v.play().catch(() => {}) : v.pause();
+      if (!hover || v.closest('#bart')) e.intersectionRatio >= 0.5 && !v.closest('.board.playing') ? v.play().catch(() => {}) : v.pause();
     }
   }, { rootMargin: '200px', threshold: [0, 0.5] });
   for (const v of videos) {
     io.observe(v);
-    if (hover) {
+    if (hover && !v.closest('#bart')) {
       const host = v.closest('.tile, .prow, figure') ?? v;
       offs.push(on(host, 'mouseenter', () => { if (!v.src) v.src = v.dataset.src!; v.play().catch(() => {}); }));
       offs.push(on(host, 'mouseleave', () => v.pause()));

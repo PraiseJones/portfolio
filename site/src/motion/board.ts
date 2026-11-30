@@ -1,6 +1,6 @@
 import { gsap, $, canHover, on, type Teardown } from './shared';
 
-/** Showreel board: grows to full bleed on scroll; play button follows the cursor. Playback is added in board playback (Task 8). */
+/** Showreel board: grows to full bleed on scroll; play button follows the cursor. Playback lives in playback.ts. */
 export function init(): Teardown {
   const board = $('#board');
   if (!board) return () => {};

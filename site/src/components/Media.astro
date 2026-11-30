@@ -1,10 +1,10 @@
 ---
 import type { ImageMedia, Media } from '../lib/types';
-import { muxUrls, srcset } from '../lib/util';
+import { videoUrls, srcset } from '../lib/util';
 export interface Props { media: Media; poster?: ImageMedia; sizes: string; eager?: boolean; preview?: boolean; class?: string }
 const { media, poster, sizes, eager = false, preview = false, class: cls = '' } = Astro.props;
-const mux = media.kind === 'video' ? muxUrls(media.playbackId) : undefined;
-const posterSrc = poster ? poster.src : mux?.poster;
+const mux = media.kind === 'video' ? videoUrls(media) : undefined;
+const posterSrc = poster ? poster.src : mux?.poster || undefined;
 ---
 <div class={`media ${cls}`} data-kind={media.kind}>
   {media.kind === 'image'

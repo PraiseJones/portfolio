@@ -96,3 +96,14 @@ describe('srcset', () => {
       .toBe('https://cdn.sanity.io/images/p/d/x.jpg?w=480&auto=format 480w, https://cdn.sanity.io/images/p/d/x.jpg?w=960&auto=format 960w, https://cdn.sanity.io/images/p/d/x.jpg?w=1600&auto=format 1600w');
   });
 });
+
+import { videoUrls } from '../../src/lib/util';
+describe('videoUrls', () => {
+  it('uses Mux URLs for Mux videos', () => {
+    expect(videoUrls({ kind: 'video', playbackId: 'abc', alt: '', aspect: '16:9' }).hls).toBe('https://stream.mux.com/abc.m3u8');
+  });
+  it('uses the direct file for file-backed videos', () => {
+    const u = videoUrls({ kind: 'video', playbackId: '', src: '/sample/reel.webm', posterSrc: '/p.webp', alt: '', aspect: '16:9' });
+    expect(u).toEqual({ hls: '/sample/reel.webm', preview: '/sample/reel.webm', poster: '/p.webp' });
+  });
+});

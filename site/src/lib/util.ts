@@ -30,6 +30,13 @@ export function muxUrls(id: string): { hls: string; poster: string; preview: str
   };
 }
 
+import type { VideoMedia } from './types';
+/** Stream, preview and poster URLs for a video: a direct file when `src` is set, otherwise Mux. */
+export function videoUrls(v: VideoMedia): { hls: string; poster: string; preview: string } {
+  if (v.src) return { hls: v.src, preview: v.src, poster: v.posterSrc ?? '' };
+  return muxUrls(v.playbackId);
+}
+
 export function coverKind(p: Project): 'video' | 'image' {
   return p.cover.kind;
 }

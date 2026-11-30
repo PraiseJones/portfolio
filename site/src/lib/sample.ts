@@ -47,5 +47,7 @@ export const settings: Settings = {
     { label: 'LinkedIn', url: 'https://linkedin.com/' },
   ],
   portrait: { kind: 'image', src: '/sample/portrait.webp', alt: 'Portrait of Your Name', width: 1200, height: 1500 },
+  showreel: { kind: 'video', playbackId: '', src: '/sample/reel.webm', posterSrc: '/sample/northbound.webp', alt: 'Showreel', aspect: '16:9', duration: 8 },
+  showreelPreview: { kind: 'video', playbackId: '', src: '/sample/reel-preview.webm', posterSrc: '/sample/northbound.webp', alt: 'Showreel preview', aspect: '16:9' },
   about: "A creative first. I move between identity, image, motion and film, picking whatever tool tells the story best, including ones that didn't exist last year. Off screen you'll find me collecting textures, testing new AI models, and filming things nobody asked me to.",
 };
