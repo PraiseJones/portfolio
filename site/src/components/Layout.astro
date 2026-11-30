@@ -1,5 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+import Nav from './Nav.astro';
+import Talk from './Talk.astro';
 import '../styles/tokens.css';
 
 export interface Props { title: string; description?: string; ogImage?: string }
@@ -18,6 +20,15 @@ const { title, description = 'Multidisciplinary creative: brand, motion, film, e
     <ClientRouter fallback="swap" />
   </head>
   <body>
+    <Nav />
     <slot />
+    <Talk />
+    <div id="wipe" class="d" aria-hidden="true" transition:persist></div>
+    <div id="cur" aria-hidden="true" transition:persist>View</div>
   </body>
 </html>
+<style is:global>
+  #wipe{position:fixed;inset:0;z-index:70;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;padding:0 16px;text-align:center;font-size:clamp(48px,12vw,180px);visibility:hidden;pointer-events:none;overflow-wrap:anywhere}
+  #cur{position:fixed;left:0;top:0;z-index:50;pointer-events:none;background:var(--ink);color:var(--bg);font:500 12px var(--text);padding:8px 13px;border-radius:99px;opacity:0;transform:translate(-50%,-50%) scale(.5)}
+  @media (hover:none){#cur{display:none}}
+</style>

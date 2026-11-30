@@ -77,3 +77,15 @@ describe('factRows', () => {
     expect(factRows(p)).toEqual([['Client', 'A'], ['Discipline', p.disciplines.join(', ')], ['Role', 'C'], ['Tools', 'B'], ['Year', '2026']]);
   });
 });
+
+import { srcset } from '../../src/lib/util';
+describe('srcset', () => {
+  it('local sample images use pre-sized variants', () => {
+    expect(srcset({ kind: 'image', src: '/sample/a.webp', alt: '', width: 1600, height: 1000 }))
+      .toBe('/sample/a-480.webp 480w, /sample/a-960.webp 960w, /sample/a.webp 1600w');
+  });
+  it('sanity CDN images get width params', () => {
+    expect(srcset({ kind: 'image', src: 'https://cdn.sanity.io/images/p/d/x.jpg', alt: '', width: 3000, height: 2000 }))
+      .toBe('https://cdn.sanity.io/images/p/d/x.jpg?w=480&auto=format 480w, https://cdn.sanity.io/images/p/d/x.jpg?w=960&auto=format 960w, https://cdn.sanity.io/images/p/d/x.jpg?w=1600&auto=format 1600w');
+  });
+});

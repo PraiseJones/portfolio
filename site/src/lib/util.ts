@@ -42,3 +42,14 @@ export function factRows(p: Project): [string, string][] {
   ];
   return rows.filter((r): r is [string, string] => !!r[1]);
 }
+
+import type { ImageMedia } from './types';
+/** Responsive srcset: local sample images have pre-built -480/-960 variants; remote (Sanity CDN) images get ?w= params. */
+export function srcset(m: ImageMedia): string {
+  if (m.src.startsWith('/')) {
+    const base = m.src.replace(/\.webp$/, '');
+    return `${base}-480.webp 480w, ${base}-960.webp 960w, ${m.src} ${m.width}w`;
+  }
+  const sep = m.src.includes('?') ? '&' : '?';
+  return [480, 960, 1600].map(w => `${m.src}${sep}w=${w}&auto=format ${w}w`).join(', ');
+}

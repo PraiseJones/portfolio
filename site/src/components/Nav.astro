@@ -1,0 +1,24 @@
+---
+import Mark from './Mark.astro';
+import { getSettings } from '../lib/content';
+const s = await getSettings();
+const path = Astro.url.pathname;
+const section = path.startsWith('/work') ? 'work' : 'home';
+const book = s.bookingUrl ?? `mailto:${s.email}`;
+---
+<nav class="nav g">
+  <a href="/" class="logo"><Mark label={`${s.name}, home`} /></a>
+  <ul>
+    <li><a href="/" aria-current={section === 'home' ? 'page' : undefined}>Home</a></li>
+    <li><a href="/work" aria-current={section === 'work' ? 'page' : undefined}>Work</a></li>
+    <li><a href="/#about">About</a></li>
+  </ul>
+  <a class="pill" href={book}>Book a call</a>
+</nav>
+<style>
+  .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:14px;background:var(--bg)}
+  .logo{font-size:22px;display:flex}
+  ul{display:flex;gap:clamp(14px,3vw,32px);list-style:none;padding:0;font-size:13px;font-weight:500}
+  ul a:hover{opacity:.55}
+  ul a[aria-current=page]{text-decoration:underline;text-underline-offset:4px}
+</style>
