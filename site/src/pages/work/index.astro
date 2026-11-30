@@ -1,0 +1,37 @@
+---
+import Layout from '../../components/Layout.astro';
+import ShowreelBoard from '../../components/ShowreelBoard.astro';
+import FilterBar from '../../components/FilterBar.astro';
+import ProjectRow from '../../components/ProjectRow.astro';
+import { getProjects, getSettings } from '../../lib/content';
+const settings = await getSettings();
+const projects = await getProjects();
+---
+<Layout title={`Work — ${settings.name}`} description={`Showreel and ${projects.length} projects across brand, motion, film, editing and AI video.`}>
+  <main>
+    <section class="wph g">
+      <h1 class="d" id="wt">WORK<sup>({projects.length})</sup></h1>
+      <p>Brand, motion, film, edit and AI. Start with the reel, then dive into any project.</p>
+    </section>
+    <ShowreelBoard settings={settings} fallback={projects[0]?.cover} />
+    <FilterBar total={projects.length} />
+    <section class="plist g" id="plist">
+      {projects.length
+        ? projects.map((p, i) => <ProjectRow project={p} index={i} />)
+        : <p class="empty">No projects yet.</p>}
+    </section>
+  </main>
+</Layout>
+<script>
+  import { initFilter } from '../../motion/filter';
+  document.addEventListener('astro:page-load', () => initFilter());
+</script>
+<style>
+  .wph{padding-block:clamp(40px,8vh,90px) 28px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px}
+  h1{font-size:clamp(84px,19vw,300px);position:relative;width:max-content;max-width:100%}
+  sup{font:500 clamp(13px,1.4vw,22px) var(--text);letter-spacing:0;vertical-align:top;margin-left:.3em;position:relative;top:.4em}
+  .wph p{max-width:30ch;font-weight:500;padding-bottom:12px}
+  .plist{padding-bottom:40px}
+  .empty{padding-block:80px;font-size:20px;color:var(--mute)}
+  @media (max-width:640px){.wph{grid-template-columns:1fr}}
+</style>

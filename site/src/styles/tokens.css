@@ -31,4 +31,5 @@ button{font:inherit;color:inherit}
 .pill:hover{opacity:.85}
 .kick{font-size:12px;font-weight:500;color:var(--mute);margin-bottom:18px}
 .kick::before{content:'';display:inline-block;width:28px;height:1px;background:currentColor;vertical-align:middle;margin-right:8px}
+[hidden]{display:none!important}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
