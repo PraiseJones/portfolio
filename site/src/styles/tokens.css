@@ -1,0 +1,34 @@
+@font-face{font-family:'Inter Tight';src:url('/fonts/inter-tight-latin-500-normal.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url('/fonts/inter-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url('/fonts/inter-latin-500-normal.woff2') format('woff2');font-weight:500 600;font-style:normal;font-display:swap}
+
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#d9d7d2,#141413);
+  --ink:light-dark(#1b1b1a,#e9e7e2);
+  --mute:light-dark(#9d9b96,#5d5c59);
+  --line:light-dark(#c4c2bd,#2b2b29);
+  --pill:var(--ink);
+  --pillt:var(--bg);
+  --display:'Inter Tight',Inter,system-ui,sans-serif;
+  --text:Inter,system-ui,sans-serif;
+  --ease-expo:cubic-bezier(.16,1,.3,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+
+*{box-sizing:border-box;min-width:0;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+.g{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.d{font-family:var(--display);font-weight:500;letter-spacing:-.04em;line-height:.9}
+.pill{background:var(--pill);color:var(--pillt);font:500 13px var(--text);padding:10px 16px;border-radius:99px;white-space:nowrap;border:0;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.pill:hover{opacity:.85}
+.kick{font-size:12px;font-weight:500;color:var(--mute);margin-bottom:18px}
+.kick::before{content:'';display:inline-block;width:28px;height:1px;background:currentColor;vertical-align:middle;margin-right:8px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

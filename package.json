@@ -1,0 +1,9 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "workspaces": ["site", "studio"],
+  "scripts": {
+    "build": "npm run build -w site",
+    "test": "npm run test:unit -w site && npm run test:e2e -w site"
+  }
+}
