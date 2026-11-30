@@ -1,0 +1,26 @@
+import { defineConfig } from 'sanity';
+import { structureTool } from 'sanity/structure';
+import { muxInput } from 'sanity-plugin-mux-input';
+import { orderableDocumentListDeskItem } from '@sanity/orderable-document-list';
+import { schemaTypes } from './schemas';
+
+export default defineConfig({
+  name: 'portfolio',
+  title: 'Portfolio',
+  projectId: process.env.SANITY_STUDIO_PROJECT_ID || 'replace-me',
+  dataset: process.env.SANITY_STUDIO_DATASET || 'production',
+  plugins: [
+    structureTool({
+      structure: (S, context) =>
+        S.list().title('Content').items([
+          S.listItem().title('Site settings').id('settings').child(S.document().schemaType('settings').documentId('settings')),
+          orderableDocumentListDeskItem({ type: 'project', title: 'Projects (drag to reorder)', S, context }),
+        ]),
+    }),
+    muxInput({ mp4_support: 'standard', max_resolution_tier: '1080p' }),
+  ],
+  schema: {
+    types: schemaTypes,
+    templates: prev => prev.filter(t => t.schemaType !== 'settings'),
+  },
+});
