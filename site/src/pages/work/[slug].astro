@@ -1,0 +1,50 @@
+---
+import Layout from '../../components/Layout.astro';
+import Media from '../../components/Media.astro';
+import Facts from '../../components/Facts.astro';
+import Gallery from '../../components/Gallery.astro';
+import { getProjects, getSettings } from '../../lib/content';
+import { adjacent } from '../../lib/util';
+import type { Project } from '../../lib/types';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map(p => ({ params: { slug: p.slug }, props: { project: p } }));
+}
+const { project: p } = Astro.props as { project: Project };
+const settings = await getSettings();
+const projects = await getProjects();
+const index = projects.findIndex(x => x.slug === p.slug);
+const { prev, next } = adjacent(projects, p.slug);
+const og = p.cover.kind === 'image' ? new URL(p.cover.src, Astro.site).href : p.poster ? new URL(p.poster.src, Astro.site).href : undefined;
+---
+<Layout title={`${p.title} — ${settings.name}`} description={p.summary} ogImage={og}>
+  <main class="project">
+    <div class="top g"><span class="pc">{String(index + 1).padStart(2, '0')} / {projects.length}</span><a href="/work" class="back">← All work</a></div>
+    <div class="ph" id="pa"><Media media={p.cover} poster={p.poster} sizes="100vw" eager /></div>
+    <div class="g">
+      <h1 class="d pt" id="ptl">{p.title}</h1>
+      <div class="pinfo">
+        <Facts project={p} />
+        <div class="story" set:html={p.story} />
+      </div>
+    </div>
+    <Gallery items={p.gallery} />
+    <nav class="pnav g" aria-label="More projects">
+      <a id="prev" class="pill" href={`/work/${prev.slug}`} data-title={prev.title}>← {prev.title}</a>
+      <a id="next" class="pill" href={`/work/${next.slug}`} data-title={next.title}>{next.title} →</a>
+    </nav>
+  </main>
+</Layout>
+<style>
+  .top{display:flex;justify-content:space-between;align-items:center;padding-block:8px 14px;font-size:13px;font-weight:500}
+  .back:hover{opacity:.55}
+  .ph{position:relative;height:min(72svh,760px);overflow:hidden;margin-inline:6px;border-radius:3px}
+  .pt{font-size:clamp(44px,10vw,160px);padding-block:40px 32px;overflow-wrap:anywhere;hyphens:auto}
+  .pinfo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px)}
+  .story{font-family:var(--display);font-size:clamp(20px,2vw,28px);line-height:1.3;letter-spacing:-.02em;font-weight:500}
+  .story :global(p+p){margin-top:1em}
+  .pnav{display:flex;justify-content:space-between;gap:12px;padding-block:48px 0;flex-wrap:wrap}
+  .pnav a{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  @media (max-width:760px){.pinfo{grid-template-columns:1fr}.ph{height:min(56svh,520px)}}
+</style>

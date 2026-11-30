@@ -1,0 +1,11 @@
+---
+import type { Project } from '../lib/types';
+import { factRows } from '../lib/util';
+export interface Props { project: Project }
+const rows = factRows(Astro.props.project);
+---
+<dl class="facts" id="pf">{rows.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
+<style>
+  .facts{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;font-size:14px;font-weight:500;align-content:start;border-top:1px solid var(--line);padding-top:16px}
+  dt{color:var(--mute)}
+</style>
