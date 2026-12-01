@@ -12,7 +12,7 @@ const { project: p, tall = false } = Astro.props;
 <style>
   .tile{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:3px;background:#222;display:block}
   .tile.t{grid-row:span 2;aspect-ratio:auto}
-  .art{position:absolute;inset:-8% 0}
+  .art{position:absolute;inset:-8% 0;will-change:transform}
   .art :global(.media){transition:transform .8s cubic-bezier(.2,.7,.2,1)}
   .tile:hover .art :global(.media){transform:scale(1.05)}
   .lab{position:absolute;left:14px;bottom:12px;right:90px;color:#fff;font:600 13px var(--text);letter-spacing:.01em;text-transform:uppercase;z-index:2;text-shadow:0 1px 12px rgba(0,0,0,.35)}
