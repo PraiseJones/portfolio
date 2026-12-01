@@ -4,7 +4,7 @@ import Media from '../../components/Media.astro';
 import Facts from '../../components/Facts.astro';
 import Gallery from '../../components/Gallery.astro';
 import { getProjects, getSettings } from '../../lib/content';
-import { adjacent } from '../../lib/util';
+import { adjacent, posterImage } from '../../lib/util';
 import type { Project } from '../../lib/types';
 
 export async function getStaticPaths() {
@@ -16,9 +16,28 @@ const settings = await getSettings();
 const projects = await getProjects();
 const index = projects.findIndex(x => x.slug === p.slug);
 const { prev, next } = adjacent(projects, p.slug);
-const og = p.cover.kind === 'image' ? new URL(p.cover.src, Astro.site).href : p.poster ? new URL(p.poster.src, Astro.site).href : undefined;
+const still = p.cover.kind === 'image' ? p.cover : posterImage(p.cover, p.poster);
+const og = still.src ? new URL(still.src, Astro.site).href : undefined;
+const site = Astro.site!.href.replace(/\/$/, '');
+const pageUrl = `${site}/work/${p.slug}/`;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'CreativeWork', name: p.title, headline: p.title, url: pageUrl,
+    description: p.summary, image: og, genre: p.disciplines, keywords: [...p.disciplines, ...p.tools].join(', '),
+    ...(p.year ? { dateCreated: String(p.year) } : {}),
+    ...(p.client ? { sourceOrganization: { '@type': 'Organization', name: p.client } } : {}),
+    creator: { '@type': 'Person', name: settings.name, url: site + '/' },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Work', item: site + '/work/' },
+      { '@type': 'ListItem', position: 3, name: p.title, item: pageUrl },
+    ],
+  },
+];
 ---
-<Layout title={`${p.title} — ${settings.name}`} description={p.summary} ogImage={og}>
+<Layout title={`${p.title} — ${settings.name}`} description={p.summary} ogImage={og} ogType="article" jsonLd={jsonLd}>
   <main class="project">
     <div class="top g"><span class="pc">{String(index + 1).padStart(2, '0')} / {projects.length}</span><a href="/work" class="back">← All work</a></div>
     <div class="ph" id="pa">

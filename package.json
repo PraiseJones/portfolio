@@ -8,5 +8,12 @@
   "scripts": {
     "build": "npm run build -w site && npm run build -w studio -- ../site/dist/studio --yes",
     "test": "npm run test:unit -w site && npm run test:e2e -w site"
+  },
+  "overrides": {
+    "js-yaml@3": "3.15.2",
+    "smol-toml": "^1.9.1",
+    "@oclif/core": {
+      "minimatch": "^11.0.10"
+    }
   }
 }

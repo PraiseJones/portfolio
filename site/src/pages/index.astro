@@ -7,8 +7,20 @@ import Disciplines from '../components/Disciplines.astro';
 import { getProjects, getSettings } from '../lib/content';
 const settings = await getSettings();
 const projects = await getProjects();
+const site = Astro.site!.href.replace(/\/$/, '');
+const jsonLd = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: settings.name, url: site + '/' },
+  {
+    '@context': 'https://schema.org', '@type': 'Person', name: settings.name, url: site + '/',
+    jobTitle: 'Multidisciplinary Creative', description: settings.intro,
+    image: new URL((settings.aboutPhoto ?? settings.portrait).src, site).href,
+    email: `mailto:${settings.email}`, address: settings.location.split('──')[0].trim(),
+    knowsAbout: settings.disciplinesLine.split(',').map(s => s.trim()),
+    sameAs: settings.socials.map(s => s.url),
+  },
+];
 ---
-<Layout title={`${settings.name} — Creative`} description={settings.intro}>
+<Layout title={`${settings.name} — Multidisciplinary Creative`} description={settings.intro} jsonLd={jsonLd}>
   <main>
     <section class="hero" id="top">
       <Marquee settings={settings} />

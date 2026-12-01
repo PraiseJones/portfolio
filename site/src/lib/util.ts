@@ -81,3 +81,17 @@ export function posterImage(v: VideoMedia, poster?: ImageMedia): ImageMedia {
   if (v.src) return { kind: 'image', src: v.posterSrc ?? '', alt: v.alt, width: 1600, height: 900 };
   return { kind: 'image', src: `https://image.mux.com/${v.playbackId}/thumbnail.webp`, alt: v.alt, width: 1600, height: 900 };
 }
+
+/**
+ * Clean an owner-supplied SVG logo before inlining it: keep only an <svg> root, drop scripts,
+ * foreign content, event handlers and javascript:/data: links. Returns '' for anything else.
+ */
+export function sanitizeSvg(svg: string): string {
+  const s = svg.trim();
+  if (!/^<svg[\s>]/i.test(s) || !/<\/svg>\s*$/i.test(s)) return '';
+  return s
+    .replace(/<\s*(script|foreignObject|iframe|object|embed|style)[\s\S]*?<\s*\/\s*\1\s*>/gi, '')
+    .replace(/<\s*(script|foreignObject|iframe|object|embed)[^>]*\/?>/gi, '')
+    .replace(/\s+on[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+    .replace(/\s+(href|xlink:href)\s*=\s*("|')\s*(javascript|data):[^"']*\2/gi, '');
+}

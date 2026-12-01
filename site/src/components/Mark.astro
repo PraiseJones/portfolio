@@ -1,8 +1,10 @@
 ---
 import { getSettings } from '../lib/content';
+import { sanitizeSvg } from '../lib/util';
 export interface Props { class?: string; label?: string }
 const { class: cls = '', label } = Astro.props;
-const { markSvg } = await getSettings();
+const { markSvg: rawMark } = await getSettings();
+const markSvg = rawMark ? sanitizeSvg(rawMark) : '';
 const petal = 'M0-46c7 0 9 18 0 36c-9-18-7-36 0-36z';
 ---
 {markSvg
