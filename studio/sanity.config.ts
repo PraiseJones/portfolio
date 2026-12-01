@@ -18,7 +18,8 @@ export default defineConfig({
           orderableDocumentListDeskItem({ type: 'project', title: 'Projects (drag to reorder)', S, context }),
         ]),
     }),
-    muxInput({ mp4_support: 'standard', max_resolution_tier: '1080p' }),
+    // 480p MP4 for quick, silent hover previews; 'highest' as a fallback. Full playback streams via HLS.
+    muxInput({ static_renditions: ['480p', 'highest'], max_resolution_tier: '1080p' }),
   ],
   schema: {
     types: schemaTypes,

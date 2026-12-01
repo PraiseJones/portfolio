@@ -16,7 +16,7 @@ const still = media.kind === 'video' ? posterImage(media, poster) : undefined;
         {still?.src && <img class="poster" src={still.src} srcset={srcset(still)} sizes={sizes} alt="" aria-hidden="true"
           width={still.width} height={still.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />}
         {preview
-          ? <video muted loop playsinline preload="none" data-src={urls!.preview} aria-label={media.alt}></video>
+          ? urls!.preview && <video muted loop playsinline preload="none" data-src={urls!.preview} aria-label={media.alt}></video>
           : <video playsinline preload="none" controls data-hls={urls!.hls} aria-label={media.alt}></video>}
       </>}
 </div>

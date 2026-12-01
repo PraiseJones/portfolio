@@ -59,7 +59,7 @@ describe('muxUrls', () => {
     const u = muxUrls('abc');
     expect(u.hls).toBe('https://stream.mux.com/abc.m3u8');
     expect(u.poster).toBe('https://image.mux.com/abc/thumbnail.webp?width=1600');
-    expect(u.preview).toBe('https://stream.mux.com/abc/low.mp4');
+    expect(u.preview).toBeUndefined();
   });
 });
 

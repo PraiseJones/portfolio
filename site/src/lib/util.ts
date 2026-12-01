@@ -24,19 +24,26 @@ export function formatTimecode(sec: number): string {
   return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 }
 
-export function muxUrls(id: string): { hls: string; poster: string; preview: string } {
+export function muxUrls(id: string, previewFile?: string): { hls: string; poster: string; preview?: string } {
   return {
     hls: `https://stream.mux.com/${id}.m3u8`,
     poster: `https://image.mux.com/${id}/thumbnail.webp?width=1600`,
-    preview: `https://stream.mux.com/${id}/low.mp4`,
+    preview: previewFile ? `https://stream.mux.com/${id}/${previewFile}` : undefined,
   };
+}
+
+const PREVIEW_ORDER = ['480p.mp4', '360p.mp4', '540p.mp4', '270p.mp4', '720p.mp4', 'low.mp4', 'medium.mp4', '1080p.mp4', 'highest.mp4', 'high.mp4'];
+/** Pick the MP4 to use for silent hover previews from the renditions Mux actually created (smallest sensible first). */
+export function pickPreviewFile(names: string[] | null | undefined): string | undefined {
+  const have = (names ?? []).filter(n => n.endsWith('.mp4'));
+  return PREVIEW_ORDER.find(n => have.includes(n)) ?? have[0];
 }
 
 import type { VideoMedia } from './types';
 /** Stream, preview and poster URLs for a video: a direct file when `src` is set, otherwise Mux. */
-export function videoUrls(v: VideoMedia): { hls: string; poster: string; preview: string } {
+export function videoUrls(v: VideoMedia): { hls: string; poster: string; preview?: string } {
   if (v.src) return { hls: v.src, preview: v.src, poster: v.posterSrc ?? '' };
-  return muxUrls(v.playbackId);
+  return muxUrls(v.playbackId, v.previewFile);
 }
 
 export function coverKind(p: Project): 'video' | 'image' {

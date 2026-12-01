@@ -3,7 +3,7 @@ export type Discipline = (typeof DISCIPLINES)[number];
 
 export type ImageMedia = { kind: 'image'; src: string; alt: string; width: number; height: number; lqip?: string };
 /** Mux video by playbackId; `src`/`posterSrc` override with a direct file (used for built-in sample media). */
-export type VideoMedia = { kind: 'video'; playbackId: string; alt: string; aspect: string; duration?: number; src?: string; posterSrc?: string };
+export type VideoMedia = { kind: 'video'; playbackId: string; alt: string; aspect: string; duration?: number; src?: string; posterSrc?: string; previewFile?: string };
 export type Media = ImageMedia | VideoMedia;
 
 export type Project = {
