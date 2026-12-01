@@ -27,5 +27,5 @@ const yy = String(new Date().getFullYear()).slice(2);
   .all span{font-weight:500;font-size:14px}
   .all:hover{opacity:.9}
   @media (max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.all{grid-column:span var(--span2,1)}sup{position:static;display:block;margin:8px 0 0;text-align:right}}
-  @media (max-width:480px){.grid{grid-template-columns:1fr}}
+  @media (max-width:480px){.grid{grid-template-columns:1fr}.all{grid-column:1/-1}}
 </style>
