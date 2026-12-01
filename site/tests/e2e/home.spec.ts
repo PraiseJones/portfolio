@@ -1,5 +1,5 @@
 import { test, expect } from './fixtures';
-import { projects } from '../../src/lib/sample';
+import { projects, settings } from '../../src/lib/sample';
 
 test.describe('home page', () => {
   test.beforeEach(async ({ page }) => { await page.goto('/'); });
@@ -21,7 +21,7 @@ test.describe('home page', () => {
   });
 
   test('marquee carries the name', async ({ page }) => {
-    await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(/Your Name/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveAccessibleName(new RegExp(settings.name));
     await expect(page.locator('#htr .spin').first()).toBeAttached();
     await expect(page.locator('#wh')).toContainText('WORKS');
   });

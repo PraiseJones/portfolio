@@ -37,20 +37,18 @@ export const projects: Project[] = seeds.map((s, i) => ({
 }));
 
 export const settings: Settings = {
-  name: 'Your Name',
-  intro: "Hi, I'm Your Name, a creative who brings ideas to life through design, motion, film and AI.",
+  name: 'Praise Jones',
+  intro: "Hi, I'm Praise Jones — a multidisciplinary creative bringing ideas to life through design, motion, film, and AI. I turn concepts into compelling visual experiences that connect, communicate, and inspire.",
   disciplinesLine: 'Brand Design, Visual Design, Motion Design, Videography, Video Editing, AI Video',
-  location: 'Lagos ── Remote',
-  availability: 'Available for projects ── 2026',
-  email: 'hello@example.com',
+  location: 'Delta, Nigeria ── Remote Worldwide',
+  availability: 'Available for work',
+  email: 'praisejones18@gmail.com',
   socials: [
-    { label: 'Instagram', url: 'https://instagram.com/' },
-    { label: 'Behance', url: 'https://behance.net/' },
-    { label: 'Vimeo', url: 'https://vimeo.com/' },
-    { label: 'LinkedIn', url: 'https://linkedin.com/' },
+    { label: 'Instagram', url: 'https://www.instagram.com/praise.theegod/' },
+    { label: 'X', url: 'https://x.com/theGoatedJones' },
   ],
-  portrait: { kind: 'image', src: '/sample/portrait.webp', alt: 'Portrait of Your Name', width: 1200, height: 1500 },
+  portrait: { kind: 'image', src: '/sample/portrait.webp', alt: 'Portrait of Praise Jones', width: 1200, height: 1500 },
   showreel: { kind: 'video', playbackId: '', src: '/sample/reel.webm', posterSrc: '/sample/northbound.webp', alt: 'Showreel', aspect: '16:9', duration: 8 },
   showreelPreview: { kind: 'video', playbackId: '', src: '/sample/reel-preview.webm', posterSrc: '/sample/northbound.webp', alt: 'Showreel preview', aspect: '16:9' },
-  about: "A creative first. I move between identity, image, motion and film, picking whatever tool tells the story best, including ones that didn't exist last year. Off screen you'll find me collecting textures, testing new AI models, and filming things nobody asked me to.",
+  about: "I'm a multidisciplinary creative with a passion for storytelling, visual communication, and bringing ideas to life. My work spans brand design, visual design, motion design, videography, video editing, and AI-powered creative production. I enjoy exploring the intersection of creativity and technology, turning ideas into thoughtful, visually engaging experiences. I'm always experimenting, learning, and pushing creative boundaries to make work that feels meaningful, distinctive, and memorable.",
 };

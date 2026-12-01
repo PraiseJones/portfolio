@@ -7,4 +7,4 @@ it('returns the 10 sample projects sorted by order when Sanity is not configured
   expect(ps.map(p => p.order)).toEqual([...ps.map(p => p.order)].sort((a, b) => a - b));
 });
 it('unknown slug is undefined', async () => expect(await getProject('nope')).toBeUndefined());
-it('settings use the placeholder name', async () => expect((await getSettings()).name).toBe('Your Name'));
+it('settings come from the built-in content', async () => expect((await getSettings()).name).toBe('Praise Jones'));
