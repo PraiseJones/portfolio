@@ -22,12 +22,12 @@ export const project = defineType({
     defineField({
       name: 'cover', title: 'Cover (video or image)', type: 'array', validation: r => r.required().length(1),
       description: 'Upload one video (plays on hover) or one image.',
-      of: [defineArrayMember({ type: 'image', options: { hotspot: true }, fields: [alt] }), defineArrayMember({ type: 'mux.video', fields: [alt] })],
+      of: [defineArrayMember({ type: 'image', options: { hotspot: true }, fields: [alt] }), defineArrayMember({ type: 'mux.video' })],
     }),
     defineField({ name: 'poster', title: 'Poster image (shown before a cover video plays)', type: 'image', options: { hotspot: true }, fields: [alt] }),
     defineField({
       name: 'gallery', type: 'array',
-      of: [defineArrayMember({ type: 'image', options: { hotspot: true }, fields: [alt] }), defineArrayMember({ type: 'mux.video', fields: [alt] })],
+      of: [defineArrayMember({ type: 'image', options: { hotspot: true }, fields: [alt] }), defineArrayMember({ type: 'mux.video' })],
       options: { layout: 'grid' },
     }),
     defineField({ name: 'featured', title: 'Show on home page', type: 'boolean', initialValue: false, description: 'The first 8 featured projects appear on the home page.' }),

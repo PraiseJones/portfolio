@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "sanity dev",
-    "build": "SANITY_STUDIO_BASEPATH=/studio sanity build",
+    "build": "sanity schema validate && SANITY_STUDIO_BASEPATH=/studio sanity build",
     "deploy": "sanity deploy"
   },
   "dependencies": {
