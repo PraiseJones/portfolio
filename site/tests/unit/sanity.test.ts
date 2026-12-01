@@ -13,7 +13,7 @@ describe('mapProject', () => {
     expect(p.cover).toEqual({ kind: 'image', src: 'https://cdn.sanity.io/images/p/production/abc-3000x2000.jpg', alt: 'Cover', width: 3000, height: 2000, lqip: 'data:image/jpeg;base64,xx' });
   });
   it('maps Mux gallery videos', () => {
-    expect(p.gallery[0]).toEqual({ kind: 'video', playbackId: 'XYZ', alt: 'Clip', aspect: '16:9', duration: 12.5, previewFile: '480p.mp4' });
+    expect(p.gallery[0]).toEqual({ kind: 'video', playbackId: 'XYZ', alt: 'Clip', aspect: '16:9', duration: 12.5, previewFile: '480p.mp4', hasAudio: true });
   });
   it('renders story blocks to HTML and keeps list position as order', () => {
     expect(p.story).toContain('<p>Warm type.</p>');

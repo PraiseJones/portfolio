@@ -21,7 +21,10 @@ const og = p.cover.kind === 'image' ? new URL(p.cover.src, Astro.site).href : p.
 <Layout title={`${p.title} — ${settings.name}`} description={p.summary} ogImage={og}>
   <main class="project">
     <div class="top g"><span class="pc">{String(index + 1).padStart(2, '0')} / {projects.length}</span><a href="/work" class="back">← All work</a></div>
-    <div class="ph" id="pa"><Media media={p.cover} poster={p.poster} sizes="100vw" eager preview /></div>
+    <div class="ph" id="pa">
+      <Media media={p.cover} poster={p.poster} sizes="100vw" eager preview />
+      {p.cover.kind === 'video' && p.cover.hasAudio && <button type="button" id="snd" class="snd" aria-pressed="false">Sound on</button>}
+    </div>
     <div class="g">
       <h1 class="d pt" id="ptl">{p.title}</h1>
       <div class="pinfo">
@@ -39,6 +42,10 @@ const og = p.cover.kind === 'image' ? new URL(p.cover.src, Astro.site).href : p.
 <style>
   .top{display:flex;justify-content:space-between;align-items:center;padding-block:8px 14px;font-size:13px;font-weight:500}
   .back:hover{opacity:.55}
+  .snd{position:absolute;right:16px;bottom:16px;z-index:3;background:#fff;color:#111;border:0;border-radius:99px;padding:10px 16px;font:600 13px var(--text);cursor:pointer;min-height:44px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+  .snd{display:inline-flex;align-items:center;gap:8px}
+  .snd::before{content:'';width:14px;height:14px;background:currentColor;-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat;--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9h4l5-4v14l-5-4H3z'/%3E%3Cpath d='M16 9l5 6M21 9l-5 6' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E")}
+  .snd[aria-pressed=true]::before{--ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9h4l5-4v14l-5-4H3z'/%3E%3Cpath d='M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12' stroke='black' stroke-width='2' fill='none'/%3E%3C/svg%3E")}
   .ph{position:relative;height:min(72svh,760px);overflow:hidden;margin-inline:6px;border-radius:3px}
   .pt{font-size:clamp(44px,10vw,160px);padding-block:40px 32px;overflow-wrap:anywhere;hyphens:auto}
   .pinfo{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px)}

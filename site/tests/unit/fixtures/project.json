@@ -4,5 +4,5 @@
   "story": [{ "_type": "block", "_key": "a", "style": "normal", "markDefs": [], "children": [{ "_type": "span", "_key": "b", "text": "Warm type.", "marks": [] }] }],
   "cover": { "_type": "image", "alt": "Cover", "asset": { "url": "https://cdn.sanity.io/images/p/production/abc-3000x2000.jpg", "metadata": { "dimensions": { "width": 3000, "height": 2000 }, "lqip": "data:image/jpeg;base64,xx" } } },
   "poster": null,
-  "gallery": [{ "_type": "mux.video", "alt": "Clip", "asset": { "playbackId": "XYZ", "data": { "aspect_ratio": "16:9", "duration": 12.5, "renditions": ["highest.mp4", "480p.mp4"] } } }]
+  "gallery": [{ "_type": "mux.video", "alt": "Clip", "asset": { "playbackId": "XYZ", "data": { "aspect_ratio": "16:9", "duration": 12.5, "renditions": ["highest.mp4", "480p.mp4"], "hasAudio": true } } }]
 }

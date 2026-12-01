@@ -50,6 +50,21 @@ export function init(): Teardown {
     offs.push(() => { video?.pause(); detach?.(); });
   }
 
+  // Sound toggle on a project's cover video (user-initiated, so it also works under reduced motion).
+  const snd = $('#snd');
+  const cover = $<HTMLVideoElement>('#pa video');
+  if (snd && cover) {
+    offs.push(on(snd, 'click', () => {
+      if (!cover.src && cover.dataset.src) cover.src = cover.dataset.src;
+      const turnOn = cover.dataset.sound !== 'on';
+      cover.dataset.sound = turnOn ? 'on' : 'off';
+      cover.muted = !turnOn;
+      if (turnOn) { if (!snd.dataset.used) cover.currentTime = 0; snd.dataset.used = '1'; cover.play().catch(() => {}); }
+      snd.setAttribute('aria-pressed', String(turnOn));
+      snd.textContent = turnOn ? 'Sound off' : 'Sound on';
+    }));
+  }
+
   // Project page / gallery videos with controls: attach the stream when they come near the viewport.
   const inline = $$<HTMLVideoElement>('video[data-hls]');
   const detaches: (() => void)[] = [];

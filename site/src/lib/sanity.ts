@@ -2,7 +2,7 @@ import { toHTML } from '@portabletext/to-html';
 import { pickPreviewFile } from './util';
 import type { Discipline, ImageMedia, Media, Project, Settings, VideoMedia } from './types';
 
-const ASSET = `"asset": asset->{ url, metadata{ dimensions{ width, height }, lqip }, playbackId, data{ aspect_ratio, duration, "renditions": static_renditions.files[status == "ready"].name } }`;
+const ASSET = `"asset": asset->{ url, metadata{ dimensions{ width, height }, lqip }, playbackId, data{ aspect_ratio, duration, "renditions": static_renditions.files[status == "ready"].name, "hasAudio": count(tracks[type == "audio"]) > 0 } }`;
 const MEDIA = `{ _type, alt, ${ASSET} }`;
 
 export const PROJECTS_QUERY = `*[_type == "project" && defined(slug.current)] | order(orderRank asc){
@@ -32,6 +32,7 @@ function mapVideo(m: Doc | null | undefined, fallbackAlt = ''): VideoMedia | und
   if (typeof m.asset.data?.duration === 'number') v.duration = m.asset.data.duration;
   const previewFile = pickPreviewFile(m.asset.data?.renditions);
   if (previewFile) v.previewFile = previewFile;
+  if (m.asset.data?.hasAudio) v.hasAudio = true;
   return v;
 }
 

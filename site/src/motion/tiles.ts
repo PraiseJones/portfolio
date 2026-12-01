@@ -26,7 +26,8 @@ export function init(): Teardown {
       const v = e.target as HTMLVideoElement;
       if (e.isIntersecting && !v.src) v.src = v.dataset.src!;
       const onScreen = e.intersectionRatio >= 0.5 && !v.closest('.board.playing');
-      if (onScreen) { v.muted = true; v.play().catch(() => {}); } else v.pause();
+      // Keep previews silent unless the visitor turned sound on for this video.
+      if (onScreen) { if (v.dataset.sound !== 'on') v.muted = true; v.play().catch(() => {}); } else v.pause();
     }
   }, { rootMargin: '200px', threshold: [0, 0.5] });
   videos.forEach(v => io.observe(v));
