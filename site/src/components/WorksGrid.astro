@@ -4,14 +4,14 @@ import type { Project } from '../lib/types';
 import { packHomeGrid } from '../lib/util';
 export interface Props { projects: Project[] }
 const { projects } = Astro.props;
-const { items, tall, allSpan } = packHomeGrid(projects);
+const { items, tall, allSpan, allSpan2 } = packHomeGrid(projects);
 const yy = String(new Date().getFullYear()).slice(2);
 ---
 <section id="selected">
   <div class="worksH g"><h2 class="d" id="wh">WORKS<sup>©21 — {yy}</sup></h2></div>
   <div class="grid" id="grid">
     {items.map(p => <Tile project={p} tall={tall.has(p.slug)} />)}
-    <a class="tile all" href="/work" data-title="WORK" style={`--span:${allSpan}`}>
+    <a class="tile all" href="/work" data-title="WORK" style={`--span:${allSpan};--span2:${allSpan2}`}>
       <b class="d">View all<br />work</b>
       <span>{projects.length} projects + showreel →</span>
     </a>
@@ -26,6 +26,6 @@ const yy = String(new Date().getFullYear()).slice(2);
   .all b{font-size:clamp(36px,4.5vw,64px);font-weight:500}
   .all span{font-weight:500;font-size:14px}
   .all:hover{opacity:.9}
-  @media (max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.all{grid-column:1/-1}sup{position:static;display:block;margin:8px 0 0;text-align:right}}
+  @media (max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.all{grid-column:span var(--span2,1)}sup{position:static;display:block;margin:8px 0 0;text-align:right}}
   @media (max-width:480px){.grid{grid-template-columns:1fr}}
 </style>

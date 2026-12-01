@@ -7,8 +7,9 @@ export async function attachHls(video: HTMLVideoElement, src: string): Promise<(
   }
   const { default: Hls } = await import('hls.js');
   if (!Hls.isSupported()) { video.src = src; return () => {}; }
-  const hls = new Hls({ capLevelToPlayerSize: true });
+  const hls = new Hls({ capLevelToPlayerSize: true, autoStartLoad: false });
   hls.loadSource(src);
   hls.attachMedia(video);
+  video.addEventListener('play', () => hls.startLoad(), { once: true });
   return () => hls.destroy();
 }
