@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "sanity dev",
-    "build": "sanity build",
+    "build": "SANITY_STUDIO_BASEPATH=/studio sanity build",
     "deploy": "sanity deploy"
   },
   "dependencies": {

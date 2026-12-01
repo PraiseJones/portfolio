@@ -12,7 +12,7 @@ Until the dashboard is connected, the site shows built-in **sample content** (th
 
 ## Using the dashboard (day to day)
 
-Open your Studio. You'll get its address when you deploy it (step 4 below), and it looks like `https://your-name.sanity.studio`.
+Open your dashboard at `/studio` on your site (for example `https://praisejones.vercel.app/studio`).
 
 ### Add a project
 1. Go to **Projects (drag to reorder)** and click **+**.
@@ -42,35 +42,19 @@ Tips for videos: export H.264 MP4 at 1080p. Mux handles the rest, so there's no 
 
 ---
 
-## One-time setup
+## One-time setup (all in the browser)
 
-You need free accounts at **Sanity** (sanity.io), **Mux** (mux.com) and **Vercel** (vercel.com). Check Mux's current pricing first: it bills by minutes stored and watched, which is usually small for a portfolio.
+Your dashboard is served by the site itself at **/studio** (for example `https://praisejones.vercel.app/studio`).
 
-1. **Create the Sanity project**
-   ```bash
-   cd studio
-   npx sanity init --env
-   ```
-   Choose *Create new project* and dataset `production`. Note the **project ID** it prints.
-2. **Tell the Studio its project**: create `studio/.env` with:
-   ```
-   SANITY_STUDIO_PROJECT_ID=yourProjectId
-   SANITY_STUDIO_DATASET=production
-   ```
-3. **Connect Mux**: run `npm run dev` in `studio/`, open the Studio, start uploading a video, and paste a Mux **access token** when asked. Create the token in the Mux dashboard under *Settings → Access Tokens*, with Mux Video read + write.
-4. **Deploy the Studio**: `npx sanity deploy` (in `studio/`). This gives you your dashboard URL.
-5. **Deploy the site on Vercel**: import this GitHub repository; `vercel.json` already holds the build settings. Add these environment variables:
-   - `SANITY_PROJECT_ID`: your project ID
-   - `SANITY_DATASET`: `production`
-   - `SITE_URL`: your domain, for example `https://yourname.com`
-6. **Auto-rebuild on publish**:
-   1. In Vercel, go to *Settings → Git → Deploy Hooks*, create a hook and copy its URL.
-   2. In Sanity, go to *manage.sanity.io → API → Webhooks*, add that URL and trigger it on create, update and delete.
-7. **Domain**: in Vercel, go to *Settings → Domains*.
-
-Once `SANITY_PROJECT_ID` is set, the site stops using sample content and builds from your dashboard. Create the **Site settings** document before your first build.
-
----
+1. **Sanity project**: sign up at sanity.io, then in **sanity.io/manage** create a project with a dataset named `production` (public). Copy the **Project ID**.
+2. **Allow the dashboard address**: in that project, go to **API → CORS origins**, add `https://praisejones.vercel.app` (and your own domain later) and tick **Allow credentials**.
+3. **Point the dashboard at it**: in Vercel, go to **Settings → Environment Variables** and add `SANITY_STUDIO_PROJECT_ID` = your Project ID. Redeploy, then open `/studio` and log in.
+4. **Fill in Site settings** in the dashboard: name, intro, about, photos, email, socials.
+5. **Switch the site to the dashboard**: add `SANITY_PROJECT_ID` = the same Project ID (and `SITE_URL`) in Vercel, then redeploy. From now on the site reads everything from the dashboard.
+6. **Video (Mux)**: create an access token in the Mux dashboard (**Settings → Access Tokens**, Mux Video read + write). The first time you upload a video in the dashboard, paste the token ID and secret when asked.
+7. **Auto-rebuild on publish**:
+   1. In Vercel, go to **Settings → Git → Deploy Hooks**, create a hook and copy its URL.
+   2. In sanity.io/manage, go to **API → Webhooks**, add that URL and trigger it on create, update and delete.
 
 ## For developers
 

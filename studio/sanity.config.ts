@@ -7,6 +7,7 @@ import { schemaTypes } from './schemas';
 export default defineConfig({
   name: 'portfolio',
   title: 'Portfolio',
+  basePath: '/studio', // served by the main site at /studio
   projectId: process.env.SANITY_STUDIO_PROJECT_ID || 'replace-me',
   dataset: process.env.SANITY_STUDIO_DATASET || 'production',
   plugins: [
