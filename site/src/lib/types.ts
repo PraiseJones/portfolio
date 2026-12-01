@@ -33,6 +33,7 @@ export type Settings = {
   bookingUrl?: string;
   socials: { label: string; url: string }[];
   portrait: ImageMedia;
+  aboutPhoto?: ImageMedia; // About section; falls back to portrait
   about: string;
   showreel?: VideoMedia;
   showreelPreview?: VideoMedia;

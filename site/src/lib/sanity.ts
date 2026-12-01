@@ -11,7 +11,7 @@ export const PROJECTS_QUERY = `*[_type == "project" && defined(slug.current)] | 
 
 export const SETTINGS_QUERY = `*[_type == "settings"][0]{
   name, intro, disciplinesLine, location, availability, email, bookingUrl, socials[]{ label, url }, about, markSvg,
-  "portrait": portrait${MEDIA}, "showreel": showreel${MEDIA}, "showreelPreview": showreelPreview${MEDIA}
+  "portrait": portrait${MEDIA}, "aboutPhoto": aboutPhoto${MEDIA}, "showreel": showreel${MEDIA}, "showreelPreview": showreelPreview${MEDIA}
 }`;
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -67,6 +67,7 @@ export function mapSettings(doc: Doc): Settings {
     bookingUrl: doc.bookingUrl || undefined,
     socials: doc.socials ?? [],
     portrait: mapImage(doc.portrait, doc.name) ?? { kind: 'image', src: '/sample/portrait.webp', alt: '', width: 1200, height: 1500 },
+    aboutPhoto: mapImage(doc.aboutPhoto, doc.name),
     about: doc.about ?? '',
     showreel: mapVideo(doc.showreel, 'Showreel'),
     showreelPreview: mapVideo(doc.showreelPreview, 'Showreel preview'),

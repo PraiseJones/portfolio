@@ -26,6 +26,12 @@ test.describe('home page', () => {
     await expect(page.locator('#wh')).toContainText('WORKS');
   });
 
+  test('marquee card and About section use their own photos', async ({ page }) => {
+    await expect(page.locator('#htr .port img').first()).toHaveAttribute('src', settings.portrait.src);
+    await expect(page.locator('#ap img')).toHaveAttribute('src', (settings.aboutPhoto ?? settings.portrait).src);
+    await expect(page.locator('#ap img')).toHaveAttribute('src', '/me/about.webp');
+  });
+
   test('image-only tile has no video', async ({ page }) => {
     const t = page.locator('#grid a.tile').first();
     await expect(t.locator('.media[data-kind=image] img')).toBeAttached();
