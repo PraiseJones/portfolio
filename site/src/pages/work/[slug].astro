@@ -21,7 +21,7 @@ const og = p.cover.kind === 'image' ? new URL(p.cover.src, Astro.site).href : p.
 <Layout title={`${p.title} — ${settings.name}`} description={p.summary} ogImage={og}>
   <main class="project">
     <div class="top g"><span class="pc">{String(index + 1).padStart(2, '0')} / {projects.length}</span><a href="/work" class="back">← All work</a></div>
-    <div class="ph" id="pa"><Media media={p.cover} poster={p.poster} sizes="100vw" eager /></div>
+    <div class="ph" id="pa"><Media media={p.cover} poster={p.poster} sizes="100vw" eager preview /></div>
     <div class="g">
       <h1 class="d pt" id="ptl">{p.title}</h1>
       <div class="pinfo">

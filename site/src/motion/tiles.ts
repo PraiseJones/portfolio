@@ -1,6 +1,6 @@
-import { gsap, ScrollTrigger, $$, canHover, on, type Teardown } from './shared';
+import { gsap, ScrollTrigger, $$, on, type Teardown } from './shared';
 
-/** Home tiles and Work rows: wipe-in, parallax, and preview video that loads near view and plays on hover (or in view on touch). */
+/** Home tiles and Work rows: wipe-in, parallax, and silent preview videos that play while on screen. */
 export function init(): Teardown {
   const offs: Teardown[] = [];
 
@@ -19,24 +19,17 @@ export function init(): Teardown {
   // Re-measure after filtering hides/shows rows.
   offs.push(on(document, 'filter:change', () => ScrollTrigger.refresh()));
 
-  // Preview videos: attach the source when near the viewport, then play on hover / while visible.
+  // Preview videos (silent loops): attach the source when near the viewport, play while at least half on screen.
   const videos = $$<HTMLVideoElement>('video[data-src]');
-  const hover = canHover();
   const io = new IntersectionObserver(entries => {
     for (const e of entries) {
       const v = e.target as HTMLVideoElement;
       if (e.isIntersecting && !v.src) v.src = v.dataset.src!;
-      if (!hover || v.closest('#bart')) e.intersectionRatio >= 0.5 && !v.closest('.board.playing') ? v.play().catch(() => {}) : v.pause();
+      const onScreen = e.intersectionRatio >= 0.5 && !v.closest('.board.playing');
+      if (onScreen) { v.muted = true; v.play().catch(() => {}); } else v.pause();
     }
   }, { rootMargin: '200px', threshold: [0, 0.5] });
-  for (const v of videos) {
-    io.observe(v);
-    if (hover && !v.closest('#bart')) {
-      const host = v.closest('.tile, .prow, figure') ?? v;
-      offs.push(on(host, 'mouseenter', () => { if (!v.src) v.src = v.dataset.src!; v.play().catch(() => {}); }));
-      offs.push(on(host, 'mouseleave', () => v.pause()));
-    }
-  }
+  videos.forEach(v => io.observe(v));
   offs.push(() => io.disconnect());
   return () => offs.forEach(f => f());
 }

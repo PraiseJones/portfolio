@@ -27,7 +27,9 @@ export const projects: Project[] = seeds.map((s, i) => ({
   year: s.year,
   summary: s.summary,
   story: `<p>${s.story}</p>`,
-  cover: img(s.slug, `${s.title} cover`),
+  cover: s.slug === 'pulse'
+    ? { kind: 'video' as const, playbackId: '', src: '/sample/reel-preview.webm', posterSrc: '/sample/pulse.webp', alt: 'Pulse cover', aspect: '16:9' }
+    : img(s.slug, `${s.title} cover`),
   gallery: [
     ...(s.slug === 'salt-and-signal' ? [{ kind: 'video' as const, playbackId: '', src: '/sample/reel.webm', posterSrc: '/sample/salt-and-signal-1.webp', alt: 'Salt & Signal film', aspect: '16:9' }] : []),
     ...[1, 2, 3].map(n => img(`${s.slug}-${n}`, `${s.title} still ${n}`)),

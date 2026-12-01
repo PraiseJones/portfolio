@@ -16,22 +16,25 @@ const fakeVideo = (canPlay: string) => {
 };
 
 describe('attachHls', () => {
-  it('uses native HLS when the browser supports it and never loads hls.js', async () => {
+  it("prefers hls.js over a browser's built-in HLS when hls.js is supported (e.g. new Chrome)", async () => {
     const v = fakeVideo('maybe');
+    const n = created.length;
     await attachHls(v, 'https://stream.mux.com/x.m3u8');
-    expect(v.src).toBe('https://stream.mux.com/x.m3u8');
-    expect(hlsLoaded).not.toHaveBeenCalled();
+    expect(created.length).toBe(n + 1);
+    expect(v.src).toBe('');
   });
   it('plays direct video files without hls.js', async () => {
+    hlsLoaded.mockClear();
     const v = fakeVideo('');
     await attachHls(v, '/sample/reel.webm');
     expect(v.src).toBe('/sample/reel.webm');
     expect(hlsLoaded).not.toHaveBeenCalled();
   });
-  it('falls back to hls.js for .m3u8 without native support', async () => {
+  it('uses hls.js for .m3u8 without native support', async () => {
     const v = fakeVideo('');
+    const n = created.length;
     const off = await attachHls(v, 'https://stream.mux.com/x.m3u8');
-    expect(hlsLoaded).toHaveBeenCalled();
+    expect(created.length).toBe(n + 1);
     expect(typeof off).toBe('function');
   });
   it('hls.js waits for play before loading segments', async () => {
