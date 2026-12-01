@@ -28,7 +28,10 @@ export const projects: Project[] = seeds.map((s, i) => ({
   summary: s.summary,
   story: `<p>${s.story}</p>`,
   cover: img(s.slug, `${s.title} cover`),
-  gallery: [1, 2, 3].map(n => img(`${s.slug}-${n}`, `${s.title} still ${n}`)),
+  gallery: [
+    ...(s.slug === 'salt-and-signal' ? [{ kind: 'video' as const, playbackId: '', src: '/sample/reel.webm', posterSrc: '/sample/salt-and-signal-1.webp', alt: 'Salt & Signal film', aspect: '16:9' }] : []),
+    ...[1, 2, 3].map(n => img(`${s.slug}-${n}`, `${s.title} still ${n}`)),
+  ],
   featured: i < 8,
   order: i,
 }));

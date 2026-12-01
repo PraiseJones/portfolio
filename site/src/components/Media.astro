@@ -1,21 +1,28 @@
 ---
 import type { ImageMedia, Media } from '../lib/types';
-import { videoUrls, srcset } from '../lib/util';
+import { videoUrls, srcset, posterImage } from '../lib/util';
 export interface Props { media: Media; poster?: ImageMedia; sizes: string; eager?: boolean; preview?: boolean; class?: string }
 const { media, poster, sizes, eager = false, preview = false, class: cls = '' } = Astro.props;
-const mux = media.kind === 'video' ? videoUrls(media) : undefined;
-const posterSrc = poster ? poster.src : mux?.poster || undefined;
+const urls = media.kind === 'video' ? videoUrls(media) : undefined;
+// Video posters are real <img> elements so they lazy-load and get responsive sizes (a <video poster> does neither).
+const still = media.kind === 'video' ? posterImage(media, poster) : undefined;
 ---
 <div class={`media ${cls}`} data-kind={media.kind}>
   {media.kind === 'image'
     ? <img src={media.src} srcset={srcset(media)} sizes={sizes} alt={media.alt} width={media.width} height={media.height}
         loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined}
         style={media.lqip ? `background:url(${media.lqip}) center/cover` : undefined} />
-    : preview
-      ? <video muted loop playsinline preload="none" poster={posterSrc} data-src={mux!.preview} aria-label={media.alt}></video>
-      : <video playsinline preload="none" controls poster={posterSrc} data-hls={mux!.hls} aria-label={media.alt}></video>}
+    : <>
+        {still?.src && <img class="poster" src={still.src} srcset={srcset(still)} sizes={sizes} alt="" aria-hidden="true"
+          width={still.width} height={still.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />}
+        {preview
+          ? <video muted loop playsinline preload="none" data-src={urls!.preview} aria-label={media.alt}></video>
+          : <video playsinline preload="none" controls data-hls={urls!.hls} aria-label={media.alt}></video>}
+      </>}
 </div>
 <style>
   .media{position:absolute;inset:0;overflow:hidden;background:#222}
-  .media img,.media video{width:100%;height:100%;object-fit:cover}
+  .media img,.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .media video{background:transparent}
+  .media video[controls]{object-fit:contain}
 </style>

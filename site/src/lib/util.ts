@@ -9,12 +9,14 @@ export function adjacent(p: Project[], slug: string): { prev: Project; next: Pro
   return { prev: p[(i - 1 + p.length) % p.length], next: p[(i + 1) % p.length] };
 }
 
-export function packHomeGrid(p: Project[]): { items: Project[]; tall: Set<string>; allSpan: 1 | 2 | 3 } {
+export function packHomeGrid(p: Project[]): { items: Project[]; tall: Set<string>; allSpan: 1 | 2 | 3; allSpan2: 1 | 2 } {
   const items = p.filter(x => x.featured).sort((a, b) => a.order - b.order).slice(0, 8);
-  const tall = new Set<string>(items.length >= 6 ? [items[0].slug, items[5].slug] : []);
+  // Two tall tiles only with a full set of 8: 8 + 2 extra cells + a 2-wide View-all tile = 4 full rows of 3.
+  const tall = new Set<string>(items.length === 8 ? [items[0].slug, items[5].slug] : []);
   const cells = items.length + tall.size; // a tall tile occupies two cells
   const allSpan = (3 - (cells % 3)) as 1 | 2 | 3; // fill the last row of the 3-column grid
-  return { items, tall, allSpan };
+  const allSpan2 = (2 - (cells % 2)) as 1 | 2; // same for the 2-column tablet grid
+  return { items, tall, allSpan, allSpan2 };
 }
 
 export function formatTimecode(sec: number): string {
@@ -55,10 +57,20 @@ export function factRows(p: Project): [string, string][] {
 import type { ImageMedia } from './types';
 /** Responsive srcset: local sample images have pre-built -480/-960 variants; remote (Sanity CDN) images get ?w= params. */
 export function srcset(m: ImageMedia): string {
+  if (m.src.startsWith('https://image.mux.com/')) {
+    return [480, 960, 1600].map(w => `${m.src}?width=${w} ${w}w`).join(', ');
+  }
   if (m.src.startsWith('/')) {
     const base = m.src.replace(/\.webp$/, '');
     return `${base}-480.webp 480w, ${base}-960.webp 960w, ${m.src} ${m.width}w`;
   }
   const sep = m.src.includes('?') ? '&' : '?';
   return [480, 960, 1600].map(w => `${m.src}${sep}w=${w}&auto=format ${w}w`).join(', ');
+}
+
+/** The still shown before a video plays: the explicit poster, else the direct-file poster, else a Mux thumbnail. */
+export function posterImage(v: VideoMedia, poster?: ImageMedia): ImageMedia {
+  if (poster) return poster;
+  if (v.src) return { kind: 'image', src: v.posterSrc ?? '', alt: v.alt, width: 1600, height: 900 };
+  return { kind: 'image', src: `https://image.mux.com/${v.playbackId}/thumbnail.webp`, alt: v.alt, width: 1600, height: 900 };
 }

@@ -21,6 +21,7 @@ export function init(): Teardown {
       if (!video) {
         video = document.createElement('video');
         video.playsInline = true;
+        video.controls = true;
         video.setAttribute('data-playing', '');
         video.poster = board.dataset.poster ?? '';
         Object.assign(video.style, { position: 'absolute', inset: '0', width: '100%', height: '100%' });
@@ -31,14 +32,18 @@ export function init(): Teardown {
           bar.style.width = `${(video!.currentTime / (video!.duration || 1)) * 100}%`;
         });
         video.addEventListener('ended', () => setState(false));
+        video.addEventListener('pause', () => setState(false));
+        video.addEventListener('play', () => setState(true));
         detach = await attachHls(video, src);
       }
       const playing = !video.paused && !video.ended;
       setState(!playing);
       if (playing) video.pause(); else video.play().catch(() => {});
     };
-    offs.push(on(board, 'click', () => void toggle()));
+    const fromVideo = (e: Event) => (e.target as Element).closest?.('video[data-playing]');
+    offs.push(on(board, 'click', (e: Event) => { if (!fromVideo(e)) void toggle(); }));
     offs.push(on(board, 'keydown', (e: Event) => {
+      if (fromVideo(e)) return;
       const k = (e as KeyboardEvent).key;
       if (k === 'Enter' || k === ' ') { e.preventDefault(); void toggle(); }
     }));

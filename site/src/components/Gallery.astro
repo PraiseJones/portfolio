@@ -6,7 +6,7 @@ const { items } = Astro.props;
 ---
 {items.length > 0 && (
   <div class="gallery">
-    {items.map(m => <figure class:list={[{ wide: m.kind === 'video' }]}><Media media={m} sizes="(max-width:760px) 100vw, 50vw" preview={m.kind === 'video'} /></figure>)}
+    {items.map(m => <figure class:list={[{ wide: m.kind === 'video' }]}><Media media={m} sizes="(max-width:760px) 100vw, 50vw"  /></figure>)}
   </div>
 )}
 <style>
