@@ -38,7 +38,7 @@ export const projects: Project[] = seeds.map((s, i) => ({
 
 export const settings: Settings = {
   name: 'Praise Jones',
-  intro: "Hi, I'm Praise Jones — a multidisciplinary creative bringing ideas to life through design, motion, film, and AI. I turn concepts into compelling visual experiences that connect, communicate, and inspire.",
+  intro: "I'm Praise Jones, a multidisciplinary creative shaping ideas into visuals.",
   disciplinesLine: 'Brand Design, Visual Design, Motion Design, Videography, Video Editing, AI Video',
   location: 'Delta, Nigeria ── Remote Worldwide',
   availability: 'Available for work',
