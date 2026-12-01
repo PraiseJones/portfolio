@@ -95,3 +95,22 @@ export function sanitizeSvg(svg: string): string {
     .replace(/\s+on[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
     .replace(/\s+(href|xlink:href)\s*=\s*("|')\s*(javascript|data):[^"']*\2/gi, '');
 }
+
+/** Human-readable place and service-area phrases for titles, descriptions and visible copy. */
+export function placeText(s: { city?: string; country?: string; serviceAreas?: string[] }) {
+  const country = s.country ? (new Intl.DisplayNames(['en'], { type: 'region' }).of(s.country) ?? s.country) : '';
+  const place = [s.city, country].filter(Boolean).join(', ');
+  const others = (s.serviceAreas ?? []).filter(a => a !== s.city);
+  const named = others.filter(a => !/^worldwide$/i.test(a));
+  const world = others.some(a => /^worldwide$/i.test(a));
+  const reach = [named.join(', '), world ? 'worldwide' : ''].filter(Boolean).join(' and ');
+  return { place, reach };
+}
+
+/** Meta description: the intro plus where you work, kept within ~160 characters. */
+export function seoDescription(intro: string, place: string, reach: string, max = 160): string {
+  const tail = place ? ` Based in ${place}${reach ? `, working with clients in ${reach}` : ''}.` : '';
+  const room = max - tail.length;
+  const lead = intro.length <= room ? intro : intro.slice(0, Math.max(0, room - 1)).replace(/\s+\S*$/, '') + '…';
+  return (lead + tail).trim();
+}

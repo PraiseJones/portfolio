@@ -4,10 +4,12 @@ import ShowreelBoard from '../../components/ShowreelBoard.astro';
 import FilterBar from '../../components/FilterBar.astro';
 import ProjectRow from '../../components/ProjectRow.astro';
 import { getProjects, getSettings } from '../../lib/content';
+import { placeText } from '../../lib/util';
 const settings = await getSettings();
 const projects = await getProjects();
+const { place } = placeText(settings);
 ---
-<Layout title={`Work — ${settings.name}`} description={`Showreel and ${projects.length} projects across brand, motion, film, editing and AI video.`}>
+<Layout title={`Work — Branding, Motion Design & Video by ${settings.name}${place ? ` · ${place}` : ''}`} description={`Showreel and ${projects.length} projects across brand design, motion, film, video editing and AI video${place ? ` — ${settings.name}, ${place}` : ''}.`}>
   <main>
     <section class="wph g">
       <h1 class="d" id="wt">WORK<sup>({projects.length})</sup></h1>

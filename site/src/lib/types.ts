@@ -28,6 +28,10 @@ export type Settings = {
   intro: string;
   disciplinesLine: string;
   location: string;
+  city?: string; // for local search, e.g. Warri
+  region?: string; // e.g. Delta
+  country?: string; // ISO code, e.g. NG
+  serviceAreas: string[]; // e.g. Warri, Lagos, Worldwide
   availability: string;
   email: string;
   bookingUrl?: string;

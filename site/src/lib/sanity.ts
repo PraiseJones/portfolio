@@ -11,7 +11,7 @@ export const PROJECTS_QUERY = `*[_type == "project" && defined(slug.current)] | 
 }`;
 
 export const SETTINGS_QUERY = `*[_type == "settings"][0]{
-  name, intro, disciplinesLine, location, availability, email, bookingUrl, socials[]{ label, url }, about, markSvg,
+  name, intro, disciplinesLine, location, city, region, country, serviceAreas, availability, email, bookingUrl, socials[]{ label, url }, about, markSvg,
   "portrait": portrait${MEDIA}, "aboutPhoto": aboutPhoto${MEDIA}, "showreel": showreel${MEDIA}, "showreelPreview": showreelPreview${MEDIA}
 }`;
 
@@ -66,6 +66,10 @@ export function mapSettings(doc: Doc): Settings {
     intro: doc.intro ?? '',
     disciplinesLine: doc.disciplinesLine ?? '',
     location: doc.location ?? '',
+    city: doc.city || undefined,
+    region: doc.region || undefined,
+    country: doc.country || undefined,
+    serviceAreas: doc.serviceAreas ?? [],
     availability: doc.availability ?? '',
     email: doc.email ?? '',
     bookingUrl: doc.bookingUrl || undefined,

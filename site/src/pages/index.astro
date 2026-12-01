@@ -5,22 +5,36 @@ import WorksGrid from '../components/WorksGrid.astro';
 import About from '../components/About.astro';
 import Disciplines from '../components/Disciplines.astro';
 import { getProjects, getSettings } from '../lib/content';
+import { placeText, seoDescription } from '../lib/util';
 const settings = await getSettings();
 const projects = await getProjects();
 const site = Astro.site!.href.replace(/\/$/, '');
+const { place, reach } = placeText(settings);
+const postal = settings.city ? { '@type': 'PostalAddress', addressLocality: settings.city, addressRegion: settings.region, addressCountry: settings.country } : settings.location.split('──')[0].trim();
+const image = new URL((settings.aboutPhoto ?? settings.portrait).src, site).href;
 const jsonLd = [
   { '@context': 'https://schema.org', '@type': 'WebSite', name: settings.name, url: site + '/' },
   {
     '@context': 'https://schema.org', '@type': 'Person', name: settings.name, url: site + '/',
-    jobTitle: 'Multidisciplinary Creative', description: settings.intro,
-    image: new URL((settings.aboutPhoto ?? settings.portrait).src, site).href,
-    email: `mailto:${settings.email}`, address: settings.location.split('──')[0].trim(),
+    jobTitle: 'Brand Designer, Motion Designer & Video Editor', description: settings.intro, image,
+    email: `mailto:${settings.email}`, address: postal,
+    knowsAbout: settings.disciplinesLine.split(',').map(s => s.trim()),
+    sameAs: settings.socials.map(s => s.url),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'ProfessionalService', '@id': site + '/#studio',
+    name: `${settings.name} — Creative Studio`, url: site + '/', image, email: settings.email,
+    description: seoDescription(settings.intro, place, reach),
+    address: postal,
+    areaServed: settings.serviceAreas.map(a => /^worldwide$/i.test(a) ? { '@type': 'Place', name: 'Worldwide' } : { '@type': 'City', name: a }),
+    founder: { '@type': 'Person', name: settings.name },
     knowsAbout: settings.disciplinesLine.split(',').map(s => s.trim()),
     sameAs: settings.socials.map(s => s.url),
   },
 ];
+const title = place ? `${settings.name} — Brand & Motion Designer, Video Editor in ${place}` : `${settings.name} — Multidisciplinary Creative`;
 ---
-<Layout title={`${settings.name} — Multidisciplinary Creative`} description={settings.intro} jsonLd={jsonLd}>
+<Layout title={title} description={seoDescription(settings.intro, place, reach)} jsonLd={jsonLd}>
   <main>
     <section class="hero" id="top">
       <Marquee settings={settings} />
@@ -35,7 +49,7 @@ const jsonLd = [
     </section>
     <WorksGrid projects={projects} />
     <About settings={settings} />
-    <Disciplines />
+    <Disciplines place={place} reach={reach} />
   </main>
 </Layout>
 <style>

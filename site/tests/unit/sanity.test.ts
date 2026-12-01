@@ -33,6 +33,11 @@ describe('mapSettings', () => {
     expect(s.showreel).toEqual({ kind: 'video', playbackId: 'R', alt: 'Showreel', aspect: '16:9', duration: 90 });
     expect(s.showreelPreview).toBeUndefined();
   });
+  it('maps location fields for local search', () => {
+    const s = mapSettings({ name: 'A', city: 'Warri', region: 'Delta', country: 'NG', serviceAreas: ['Warri', 'Lagos', 'Worldwide'] });
+    expect(s).toMatchObject({ city: 'Warri', region: 'Delta', country: 'NG', serviceAreas: ['Warri', 'Lagos', 'Worldwide'] });
+    expect(mapSettings({ name: 'A' }).serviceAreas).toEqual([]);
+  });
   it('maps an optional About photo', () => {
     const img = { _type: 'image', alt: 'Outdoors', asset: { url: 'https://cdn.sanity.io/a.jpg', metadata: { dimensions: { width: 1200, height: 1500 } } } };
     expect(mapSettings({ name: 'A', aboutPhoto: img }).aboutPhoto).toEqual({ kind: 'image', src: 'https://cdn.sanity.io/a.jpg', alt: 'Outdoors', width: 1200, height: 1500 });

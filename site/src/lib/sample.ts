@@ -43,6 +43,10 @@ export const settings: Settings = {
   intro: "I'm Praise Jones, a multidisciplinary creative shaping ideas into visuals.",
   disciplinesLine: 'Brand Design, Visual Design, Motion Design, Videography, Video Editing, AI Video',
   location: 'Delta, Nigeria ── Remote Worldwide',
+  city: 'Warri',
+  region: 'Delta',
+  country: 'NG',
+  serviceAreas: ['Warri', 'Lagos', 'Worldwide'],
   availability: 'Available for work',
   email: 'praisejones18@gmail.com',
   socials: [
