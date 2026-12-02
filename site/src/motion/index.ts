@@ -8,6 +8,7 @@ import * as board from './board';
 import * as cursor from './cursor';
 import * as playback from './playback';
 import { register as registerWipe } from './wipe';
+import { registerAnalytics } from './analytics';
 
 declare global { interface Window { __motion?: { triggers(): number; loads: number } } }
 
@@ -35,5 +36,6 @@ function stop() {
 }
 
 registerWipe();
+registerAnalytics();
 document.addEventListener('astro:page-load', start);
 document.addEventListener('astro:before-swap', stop);
