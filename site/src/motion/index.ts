@@ -9,6 +9,7 @@ import * as cursor from './cursor';
 import * as playback from './playback';
 import { register as registerWipe } from './wipe';
 import { registerAnalytics } from './analytics';
+import { introActive, playIntro } from './intro';
 
 declare global { interface Window { __motion?: { triggers(): number; loads: number } } }
 
@@ -18,6 +19,12 @@ window.__motion = { triggers: () => ScrollTrigger.getAll().length, loads: 0 };
 
 function start() {
   teardowns.push(initFilter(), playback.init());
+  // On a first visit the bloom loader plays first; page motion begins as the mark lands on the logo.
+  if (introActive()) { void playIntro(startMotion); return; }
+  startMotion();
+}
+
+function startMotion() {
   if (!reducedMotion()) {
     ctx = gsap.context(() => {
       for (const m of [lenis, marquee, reveal, tiles, board, cursor]) teardowns.push(m.init());

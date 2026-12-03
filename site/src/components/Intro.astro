@@ -1,0 +1,37 @@
+---
+import { getSettings } from '../lib/content';
+import { sanitizeSvg } from '../lib/util';
+const s = await getSettings();
+const custom = s.markSvg ? sanitizeSvg(s.markSvg) : '';
+const petal = 'M0-46c7 0 9 18 0 36c-9-18-7-36 0-36z';
+---
+<!-- First-visit loader (laptop/iPad). Hidden unless /intro.js flagged <html class="ld-on">. -->
+<div id="intro" aria-hidden="true">
+  <div class="fly">
+    {custom
+      ? <span class="bloom custom" set:html={custom} />
+      : <svg class="bloom" viewBox="-50 -50 100 100">{Array.from({ length: 12 }, (_, i) => <g transform={`rotate(${i * 30})`}><path d={petal} style={`--i:${i}`} /></g>)}</svg>}
+  </div>
+  <p class="cap">{s.name}</p>
+</div>
+<style is:global>
+  #intro{display:none}
+  html.ld-on{overflow:hidden}
+  html.ld-on #intro{display:grid;place-items:center;position:fixed;inset:0;z-index:90;background:var(--bg);color:var(--ink);pointer-events:none;
+    --lx:50vw;--ly:50vh;--ls:.15;animation:introFailsafe .5s 4s both}
+  #intro .fly{width:clamp(96px,11vw,150px);height:clamp(96px,11vw,150px)}
+  #intro .bloom{display:block;width:100%;height:100%;fill:currentColor}
+  #intro .bloom.custom :where(svg){width:100%;height:100%}
+  #intro .bloom path{opacity:0;transform:scale(.3);transform-origin:0 0;animation:introPetal .35s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(.1s + var(--i)*.055s)}
+  #intro .bloom.custom{animation:introPetal .6s cubic-bezier(.34,1.56,.64,1) .1s both}
+  #intro .cap{position:absolute;left:0;right:0;bottom:9vh;text-align:center;font:500 14px var(--text);opacity:0;animation:introCap .5s .35s both}
+  html.ld-fly #intro .fly{transition:transform .75s cubic-bezier(.76,0,.24,1);
+    transform:translate(calc(var(--lx) - 50vw),calc(var(--ly) - 50vh)) scale(var(--ls)) rotate(180deg)}
+  html.ld-fly #intro .cap{transition:opacity .3s;opacity:0}
+  html.ld-out #intro{transition:background-color .45s ease,opacity .45s ease;background:transparent}
+  html.ld-out #intro .fly{opacity:0;transition:transform .75s cubic-bezier(.76,0,.24,1),opacity .15s .1s}
+  html.ld-on:not(.ld-out) .nav .logo{visibility:hidden}
+  @keyframes introPetal{to{opacity:1;transform:none}}
+  @keyframes introCap{to{opacity:.7}}
+  @keyframes introFailsafe{to{opacity:0;visibility:hidden}}
+</style>

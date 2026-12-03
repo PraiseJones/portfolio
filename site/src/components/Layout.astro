@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import Nav from './Nav.astro';
+import Intro from './Intro.astro';
 import Talk from './Talk.astro';
 import { getSettings } from '../lib/content';
 import '../styles/tokens.css';
@@ -17,6 +18,8 @@ const image = abs(ogImage ?? settings.portrait.src);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- after the viewport meta, so phones report their real width -->
+    <script is:inline src="/intro.js"></script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="preload" href="/fonts/inter-tight-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -41,6 +44,7 @@ const image = abs(ogImage ?? settings.portrait.src);
     <ClientRouter fallback="swap" />
   </head>
   <body>
+    <Intro />
     <Nav />
     <slot />
     <Talk />

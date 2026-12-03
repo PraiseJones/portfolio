@@ -12,8 +12,11 @@ export function vercelHeaders(path: string): Record<string, string> {
 }
 
 /** Every test: apply production headers (incl. CSP) to local pages, and fail on console errors or CSP violations. */
-export const test = base.extend<{ noConsoleErrors: void }>({
-  noConsoleErrors: [async ({ page }, use) => {
+/** `intro`: show the first-visit loader (off by default so other tests start on a settled page). */
+export const test = base.extend<{ noConsoleErrors: void; intro: boolean }>({
+  intro: [false, { option: true }],
+  noConsoleErrors: [async ({ page, intro }, use) => {
+    if (!intro) await page.addInitScript(() => { try { sessionStorage.setItem('pj-intro', '1'); } catch {} });
     await page.route(/^http:\/\/localhost:4321\//, async route => {
       if (route.request().resourceType() !== 'document') return route.continue();
       const res = await route.fetch();
